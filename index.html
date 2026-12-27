@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Reading List</title>
+<style>
+:root{color-scheme:light;--bg:#f8f8f6;--surface:#fff;--ink:#252924;--muted:#777d74;--line:#e4e6df;--green:#415b44;--light:#eff4ed;--shadow:0 6px 24px #26362308}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1390px;margin:auto;padding:40px 32px 32px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}
+.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.9px;color:var(--green);text-transform:uppercase;margin-bottom:6px}
+h1{font-size:clamp(29px,4vw,39px);line-height:1.1;letter-spacing:-1.6px;margin:0;font-weight:650}
+h2{font-size:20px;letter-spacing:-.4px;margin:0;font-weight:650}
+h3{font-size:17px;line-height:1.35;letter-spacing:-.2px;margin:8px 0}
+.muted{color:var(--muted);font-size:12px}
+.sub{margin:10px 0 0;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #6f9576;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;font-weight:550;min-height:39px}
+.btn:hover{background:#f4f6f1}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#344a37}
+.top-actions{display:flex;align-items:center;gap:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(305px,1fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+.calendar-head{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 20px}
+.month-nav{display:flex;gap:5px;align-items:center}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;background:white;font-size:19px;line-height:1}
+.icon-btn:hover{background:var(--light)}
+.today-btn{background:transparent;border:0;color:var(--muted);font-size:12px;padding:7px 10px}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.weekdays{border-top:1px solid var(--line);background:#fafbf8}
+.weekdays>div{padding:10px;color:var(--muted);font-size:11px;text-align:left;font-weight:600}
+.day{min-height:111px;width:100%;border:0;border-top:1px solid var(--line);border-right:1px solid var(--line);text-align:left;background:#fff;display:flex;flex-direction:column;align-items:flex-start;padding:8px 7px;gap:5px;position:relative;overflow:hidden}
+.day:nth-child(7n){border-right:0}
+.day.other-month{background:#fcfcfa;color:#a8ada5}
+.day:hover{background:#f8faf6}
+.day.selected{background:#f2f6ee;box-shadow:inset 0 0 0 2px var(--green)}
+.date-num{font-size:12px;font-weight:600;line-height:23px;text-align:center;min-width:23px;border-radius:100%}
+.day.today .date-num{background:var(--green);color:white}
+.cell-entry{display:flex;align-items:flex-start;gap:4px;font-size:11px;line-height:1.3;background:#e8eee4;color:#344a37;border-radius:4px;padding:5px 5px;width:100%;min-width:0}
+.cell-entry.watched{background:#f1f2ee;color:#838b7d}
+.cell-entry span:last-child{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.cell-entry .status-dot{flex:none;width:6px;height:6px;background:#66865e;border-radius:50%;margin-top:4px}
+.cell-entry.watched .status-dot{background:#a4a9a0}
+.more{font-size:10px;color:var(--muted);margin:0 4px}
+.calendar-foot{border-top:1px solid var(--line);padding:11px 17px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.dot{height:8px;width:8px;border-radius:50%;display:inline-block;background:#66865e;margin-right:5px}
+.detail{min-width:0}
+.detail-head{padding:19px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.entries{padding:0 20px}
+.entry{padding:20px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{background:var(--light);color:var(--green);border-radius:5px;font-size:11px;font-weight:600;padding:3px 7px}
+.time{font-size:11px;color:var(--muted)}
+.entry-link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--green);font-size:12px;font-weight:600;margin:2px 0 15px}
+.entry-link:hover{text-decoration:underline}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:7px;background:#fafbf8;padding:9px 11px;font-size:12px;margin-bottom:14px}
+.switch{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:38px;height:23px;right:0}
+.slider{display:inline-block;width:36px;height:21px;border-radius:20px;background:#c9cec5;position:relative;transition:background .15s}
+.slider:after{content:"";position:absolute;background:white;width:15px;height:15px;left:3px;top:3px;border-radius:50%;transition:transform .15s}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider:after{transform:translateX(15px)}
+.switch input:focus-visible + .slider{outline:2px solid #6f9576;outline-offset:3px}
+.switch-state{font-weight:550;color:var(--muted)}
+.field-label{display:block;color:#434940;font-weight:600;font-size:12px;margin:10px 0 5px}
+textarea,input[type=text],input[type=url],input[type=date],select{width:100%;border:1px solid #dfe3da;border-radius:7px;background:white;color:var(--ink);padding:9px 10px}
+textarea{resize:vertical;min-height:82px;line-height:1.5}
+textarea::placeholder{color:#9ba198}
+.entry-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.text-btn{border:0;background:transparent;color:var(--green);padding:3px 4px;font-size:12px;font-weight:550}
+.text-btn:hover{text-decoration:underline}
+.delete-btn{color:#92605a}
+.empty{padding:36px 0 44px;text-align:center;color:var(--muted)}
+.empty p{margin:0 0 12px}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px;color:var(--muted);font-size:11px}
+.footer-actions{display:flex;gap:10px}
+dialog{border:1px solid var(--line);border-radius:13px;max-width:min(460px,calc(100vw - 28px));width:100%;box-shadow:0 15px 70px #26312325;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#28342a4d}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-actions{margin-top:20px;display:flex;justify-content:flex-end;gap:8px}
+#save-status{min-width:84px;text-align:right}
+@media(max-width:980px){main{padding:26px 20px}.layout{grid-template-columns:1fr}.day{min-height:105px}.detail{scroll-margin:10px}.entries{padding:0 19px}}
+@media(max-width:560px){main{padding:23px 10px}header{align-items:flex-start;gap:8px;padding:0 3px;margin-bottom:16px}.sub{font-size:12px}.top-actions{margin-top:6px}.btn{padding:7px 9px;font-size:12px;min-height:34px}.calendar-head{padding:13px 10px}.calendar-head h2{font-size:18px}.weekdays>div{font-size:10px;text-align:center;padding:8px 0}.day{padding:4px 2px;min-height:82px;gap:3px}.date-num{font-size:11px;line-height:19px;min-width:19px}.cell-entry{font-size:9px;padding:3px;gap:2px}.cell-entry span:last-child{-webkit-line-clamp:2}.cell-entry .status-dot{width:4px;height:4px;margin-top:3px}.calendar-foot{padding:9px 10px;font-size:10px}.detail-head{padding:15px 14px}.entries{padding:0 14px}.entry{padding:15px 0}footer{padding:0 4px}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="eyebrow">Personal library</div><h1>AI Reading List</h1><p class="sub" id="progress"></p></div>
+ <div class="top-actions"><button class="btn primary" id="new-entry" type="button">＋ Add entry</button></div>
+</header>
+<div class="layout">
+ <section class="panel" aria-label="Publication calendar">
+  <div class="calendar-head"><h2 id="month-label"></h2><nav class="month-nav" aria-label="Calendar navigation"><button class="today-btn" id="today" type="button">Today</button><button class="icon-btn" id="prev" type="button" aria-label="Previous month">‹</button><button class="icon-btn" id="next" type="button" aria-label="Next month">›</button></nav></div>
+  <div class="weekdays" aria-hidden="true"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+  <div id="calendar" class="calendar"></div>
+  <div class="calendar-foot"><span><span class="dot"></span>Unread / unwatched</span><span id="month-count"></span></div>
+ </section>
+ <section class="panel detail" id="detail" aria-label="Selected day entries">
+  <div class="detail-head"><div><div class="eyebrow">Selected day</div><h2 id="day-label"></h2></div><button class="btn" type="button" id="add-on-day">＋ Add</button></div>
+  <div class="entries" id="entries"></div>
+ </section>
+</div>
+<footer><span>Notes and status save in this browser. Reading time: 200 words/min; video runtimes rounded.</span><div class="footer-actions"><button class="text-btn" id="export" type="button">Export backup</button><button class="text-btn" id="import" type="button">Import backup</button><input type="file" id="file" accept=".json,application/json" hidden><span id="save-status" role="status" aria-live="polite"></span></div></footer>
+</main>
+<dialog id="entry-dialog" aria-labelledby="modal-heading">
+<form id="entry-form">
+<h2 id="modal-heading">Add entry</h2>
+<label class="field-label" for="entry-title">Title</label><input id="entry-title" type="text" required maxlength="250">
+<label class="field-label" for="entry-url">Source link</label><input id="entry-url" type="url" required placeholder="https://…">
+<div class="form-row"><div><label class="field-label" for="entry-date">Publication date</label><input type="date" id="entry-date" required></div><div><label class="field-label" for="entry-type">Format</label><select id="entry-type"><option value="Article">Article</option><option value="Video">Video</option><option value="Podcast">Podcast</option><option value="Paper">Paper</option></select></div></div>
+<div class="form-row"><div><label class="field-label" for="entry-source">Source</label><input id="entry-source" type="text" list="sources" placeholder="METR, 80,000 Hours…" maxlength="60"><datalist id="sources"><option>METR</option><option>80,000 Hours</option><option>Dwarkesh</option></datalist></div><div><label class="field-label" for="entry-duration">Reading / watch time</label><input id="entry-duration" type="text" placeholder="e.g. 25 min" maxlength="100"></div></div>
+<div class="form-actions"><button type="button" class="btn" id="cancel">Cancel</button><button type="submit" class="btn primary">Save entry</button></div>
+</form>
+</dialog>
+<script>
+"use strict";
+const SEED=[
+ {id:"metr-alignment-2026-12-22",date:"2026-12-22",title:"Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",source:"METR",url:"https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#contents",type:"Article",duration:"20 min summary · 3h 12m main report",read:false,takeaways:"",notes:""},
+ {id:"metr-control-2026-12-22",date:"2026-12-22",title:"Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",source:"METR",url:"https://metr.org/blog/2026-12-22-anthropic-control-assessment/",type:"Article",duration:"13 min summary · 1h 50m main report",read:false,takeaways:"",notes:""},
+ {"id": "metr-hawk-2026-12-17", "date": "2026-12-17", "title": "Open-Source Agent Evaluation Platform", "source": "METR", "url": "https://metr.org/blog/2026-12-17-hawk/", "type": "Article", "duration": "~6 min · 1,110 words", "read": false, "takeaways": "", "notes": ""},
+ {"id": "metr-monitorability-2026-12-15", "date": "2026-12-15", "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions", "source": "METR", "url": "https://metr.org/blog/2026-12-15-monitorability/", "type": "Article", "duration": "~13–14 min · 2,685 words", "read": false, "takeaways": "", "notes": ""},
+ {"id": "80k-nick-beckstead-2026-12-21", "date": "2026-12-21", "title": "#261 – These 2 bills are the best AI regulations ever proposed to prevent rogue AI | Nick Beckstead", "source": "80,000 Hours", "url": "https://80000hours.org/podcast/episodes/nick-beckstead-california-ai-regulation/", "type": "Video", "duration": "1h 56m", "read": false, "takeaways": "", "notes": ""},
+ {"id": "80k-chip-audits-2026-12-17", "date": "2026-12-17", "title": "How chip audits could verify an AI slowdown without waiting for governments to act", "source": "80,000 Hours", "url": "https://80000hours.org/podcast/episodes/verify-ai-slowdown-vcad/", "type": "Video", "duration": "15 min", "read": false, "takeaways": "", "notes": ""},
+ {"id": "dwarkesh-sergey-levine-2026-12-22", "date": "2026-12-22", "title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?", "source": "Dwarkesh", "url": "https://www.dwarkesh.com/p/sergey-levine-2", "type": "Video", "duration": "1h 11m", "read": false, "takeaways": "", "notes": ""},
+ {"id": "dwarkesh-kokotajlo-erdil-2026-11-27", "date": "2026-11-27", "title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil", "source": "Dwarkesh", "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil", "type": "Video", "duration": "1h 36m", "read": false, "takeaways": "", "notes": ""},
+ {"id": "openai-safety-cases-2026-12-22", "date": "2026-12-22", "title": "An update on OpenAI’s approach to safety cases", "source": "OpenAI", "url": "https://openai.com/index/openai-safety-cases-update/", "type": "Article", "duration": "~10 min · 2,066 words", "read": false, "takeaways": "", "notes": ""},
+ {"id": "openai-human-understanding-2026-12-14", "date": "2026-12-14", "title": "Preserving human understanding in the age of superintelligence", "source": "OpenAI", "url": "https://openai.com/index/preserving-human-understanding/", "type": "Article", "duration": "~8 min · 1,652 words", "read": false, "takeaways": "", "notes": ""},
+ {"id": "anthropic-risk-report-2026-12-10", "date": "2026-12-10", "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report", "source": "Anthropic", "url": "https://www.anthropic.com/news/risk-report-updates", "type": "Article", "duration": "~4 min · 877 words", "read": false, "takeaways": "", "notes": ""},
+ {"id": "anthropic-aligning-claude-2026-12-21", "date": "2026-12-21", "title": "Sharing our current approach to aligning Claude", "source": "Anthropic", "url": "https://www.anthropic.com/research/aligning-claude", "type": "Article", "duration": "~2 min · 391 words", "read": false, "takeaways": "", "notes": ""}
+];
+const KEY="pablo-ai-reading-list-v1";
+const $=id=>document.getElementById(id);
+let storageOK=true, entries, knownSeedIds;
+try{
+ const stored=localStorage.getItem(KEY), previous=stored?JSON.parse(stored):null;
+ if(previous){
+  entries=Array.isArray(previous)?previous:previous.entries;
+  if(!Array.isArray(entries))throw Error("bad data");
+  knownSeedIds=new Set(Array.isArray(previous)?entries.map(e=>e.id):previous.knownSeedIds||entries.map(e=>e.id));
+  for(const seed of SEED)if(!knownSeedIds.has(seed.id)){if(!entries.some(e=>e.id===seed.id))entries.push(structuredClone(seed));knownSeedIds.add(seed.id)}
+ }else{entries=structuredClone(SEED);knownSeedIds=new Set(SEED.map(e=>e.id))}
+}catch(e){entries=structuredClone(SEED);knownSeedIds=new Set(SEED.map(e=>e.id));storageOK=false}
+let selected="2026-12-22", view=new Date(2026,11,1), editId=null;
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fromDate=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>ymd(new Date());
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({entries,knownSeedIds:[...knownSeedIds]}));$("save-status").textContent="Saved locally";storageOK=true}
+ catch(error){$("save-status").textContent="Unable to save; export backup";storageOK=false}
+}
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+function safeURL(s){try{let u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"?u.href:null}catch{return null}}
+function dateText(s){return fromDate(s).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function updateSummary(){
+ const done=entries.filter(e=>e.read).length;$("progress").textContent=done+" of "+entries.length+" completed · "+(entries.length-done)+" to read or watch";
+ $("month-count").textContent=entries.filter(e=>e.date.startsWith(ymd(view).slice(0,7))).length+" entries this month";
+}
+function renderCalendar(){
+ $("month-label").textContent=view.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+ const grid=$("calendar");grid.replaceChildren();
+ const first=new Date(view.getFullYear(),view.getMonth(),1), pad=(first.getDay()+6)%7;
+ const start=new Date(first);start.setDate(1-pad);
+ const lastDate=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+ const days=Math.ceil((pad+lastDate)/7)*7;
+ for(let i=0;i<days;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const iso=ymd(d), rows=entries.filter(e=>e.date===iso);
+  const day=node("button","day");day.type="button";day.dataset.date=iso;
+  if(d.getMonth()!==view.getMonth())day.classList.add("other-month");
+  if(iso===selected)day.classList.add("selected");
+  if(iso===today())day.classList.add("today");
+  day.setAttribute("aria-label",dateText(iso)+", "+rows.length+" entries");day.setAttribute("aria-pressed",String(iso===selected));
+  day.append(node("span","date-num",String(d.getDate())));
+  for(const entry of rows.slice(0,3)){
+   const chip=node("span","cell-entry"+(entry.read?" watched":""));chip.append(node("span","status-dot"),node("span","",entry.title));chip.title=entry.title;day.append(chip)
+  }
+  if(rows.length>3)day.append(node("span","more","+"+(rows.length-3)+" more"));
+  day.onclick=()=>{selected=iso;view=new Date(d.getFullYear(),d.getMonth(),1);render();if(innerWidth<981)$("detail").scrollIntoView({behavior:"smooth",block:"start"})};
+  grid.append(day)
+ }
+ updateSummary()
+}
+function renderDetail(){
+ $("day-label").textContent=dateText(selected);const box=$("entries");box.replaceChildren();
+ const rows=entries.filter(e=>e.date===selected);
+ if(!rows.length){let empty=node("div","empty");empty.append(node("p","","No entries for this day."));const b=node("button","btn","Add an entry");b.type="button";b.onclick=()=>openEditor();empty.append(b);box.append(empty);return}
+ for(const entry of rows){
+  const piece=node("article","entry");const tags=node("div","tags");
+  tags.append(node("span","tag",entry.source||entry.type),node("span","time",entry.duration||entry.type));
+  const title=node("h3","",entry.title);piece.append(tags,title);
+  const url=safeURL(entry.url);
+  if(url){const link=node("a","entry-link","Open "+(entry.type==="Article"||entry.type==="Paper"?"article":"source")+" ↗");link.href=url;link.target="_blank";link.rel="noopener noreferrer";piece.append(link)}
+  const toggle=node("div","toggle-row");toggle.append(node("span","","Has Pablo "+(entry.type==="Video"?"watched":entry.type==="Podcast"?"listened to":"read")+" this?"));
+  const label=node("label","switch");const state=node("span","switch-state",entry.read?"Yes":"No");const check=node("input","");check.type="checkbox";check.checked=!!entry.read;check.setAttribute("aria-label","Completed: "+entry.title);label.append(state,check,node("span","slider"));toggle.append(label);piece.append(toggle);
+  check.onchange=()=>{entry.read=check.checked;state.textContent=entry.read?"Yes":"No";save();renderCalendar()};
+  for(const [key,caption,placeholder] of [["takeaways","Key takeaways","Add your key takeaways…"],["notes","Notes / questions","Add a note or question…"]]){
+   const field=node("label","field-label",caption);const area=node("textarea","");area.id=key+"-"+entry.id;field.htmlFor=area.id;area.placeholder=placeholder;area.value=entry[key]||"";
+   area.addEventListener("input",()=>{entry[key]=area.value;save()});piece.append(field,area)
+  }
+  const row=node("div","entry-footer");const edit=node("button","text-btn","Edit entry");edit.type="button";edit.onclick=()=>openEditor(entry);const del=node("button","text-btn delete-btn","Remove");del.type="button";del.onclick=()=>{if(confirm("Remove this entry and its notes?")){entries=entries.filter(e=>e.id!==entry.id);save();render()}};row.append(edit,del);piece.append(row);box.append(piece)
+ }
+}
+function render(){renderCalendar();renderDetail()}
+function changeMonth(offset){view=new Date(view.getFullYear(),view.getMonth()+offset,1);const found=entries.find(e=>e.date.startsWith(ymd(view).slice(0,7)));selected=found?found.date:ymd(view);render()}
+$("prev").onclick=()=>changeMonth(-1);$("next").onclick=()=>changeMonth(1);$("today").onclick=()=>{selected=today();const d=fromDate(selected);view=new Date(d.getFullYear(),d.getMonth(),1);render()};
+function openEditor(entry){
+ editId=entry?.id||null;$("modal-heading").textContent=entry?"Edit entry":"Add entry";
+ $("entry-title").value=entry?.title||"";$("entry-url").value=entry?.url||"";$("entry-date").value=entry?.date||selected;$("entry-source").value=entry?.source||"";$("entry-type").value=entry?.type||"Article";$("entry-duration").value=entry?.duration||"";$("entry-url").setCustomValidity("");
+ $("entry-dialog").showModal();$("entry-title").focus()
+}
+$("entry-url").oninput=()=>$("entry-url").setCustomValidity("");
+$("new-entry").onclick=()=>openEditor();$("add-on-day").onclick=()=>openEditor();$("cancel").onclick=()=>$("entry-dialog").close();
+$("entry-form").onsubmit=e=>{
+ e.preventDefault();const url=safeURL($("entry-url").value.trim());if(!url){$("entry-url").setCustomValidity("Use an http or https source link.");$("entry-url").reportValidity();return}
+ const fresh={title:$("entry-title").value.trim(),url,date:$("entry-date").value,source:$("entry-source").value.trim(),type:$("entry-type").value,duration:$("entry-duration").value.trim()};if(!fresh.title)return;
+ const existing=entries.find(e=>e.id===editId);
+ if(existing)Object.assign(existing,fresh);else entries.push({...fresh,id:crypto.randomUUID?.()||Date.now()+"-"+Math.random(),read:false,takeaways:"",notes:""});
+ selected=fresh.date;const d=fromDate(selected);view=new Date(d.getFullYear(),d.getMonth(),1);save();$("entry-dialog").close();render();
+};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify({version:1,entries,knownSeedIds:[...knownSeedIds]},null,2)],{type:"application/json"}), url=URL.createObjectURL(blob), a=node("a","");a.href=url;a.download="ai-reading-list-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+ const file=$("file").files[0];if(!file)return;
+ try{
+  const raw=JSON.parse(await file.text()), data=Array.isArray(raw)?raw:raw.entries;
+  if(!Array.isArray(data)||data.length>5000)throw Error("Invalid backup");
+  const valid=data.every(e=>e&&typeof e.title==="string"&&typeof e.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&ymd(fromDate(e.date))===e.date&&safeURL(e.url));
+  if(!valid)throw Error("Invalid entry in backup");
+  if(confirm("Replace the current reading list with this backup?")){
+   const ids=new Set();entries=data.map(e=>{let id=String(e.id||crypto.randomUUID());if(ids.has(id))id=crypto.randomUUID();ids.add(id);return {id,date:e.date,title:e.title,url:safeURL(e.url),source:String(e.source||""),type:["Article","Video","Podcast","Paper"].includes(e.type)?e.type:"Article",duration:String(e.duration||""),read:e.read===true,takeaways:String(e.takeaways||""),notes:String(e.notes||"")}});
+   knownSeedIds=new Set([...SEED.map(e=>e.id),...(Array.isArray(raw.knownSeedIds)?raw.knownSeedIds:[])]);if(entries.length){selected=entries[0].date;const d=fromDate(selected);view=new Date(d.getFullYear(),d.getMonth(),1)}save();render()
+  }
+ }catch(error){alert("Could not import this backup. Please select a valid reading list JSON file.")}
+ $("file").value="";
+};
+render();if(storageOK)save();else $("save-status").textContent="Local storage unavailable";
+</script>
+</body>
+</html>
