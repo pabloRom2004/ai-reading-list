@@ -1,0 +1,106 @@
+{
+  "METR": {
+    "image": "logos/metr.png",
+    "source": "https://metr.org/assets/images/favicon/favicon.png"
+  },
+  "OpenAI": {
+    "image": "logos/openai.png",
+    "source": "https://openai.com/favicon.ico?favicon.1ui9v3a-0dgo4.ico"
+  },
+  "Anthropic": {
+    "image": "logos/anthropic.png",
+    "source": "https://www.anthropic.com/favicon.ico"
+  },
+  "80,000 Hours": {
+    "image": "logos/80-000-hours.png",
+    "source": "https://80000hours.org/favicon.ico"
+  },
+  "Dwarkesh": {
+    "image": "logos/dwarkesh.png",
+    "source": "https://substackcdn.com/image/fetch/$s_!sJZo!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F2ba3bcc4-643d-4197-98f2-e7439f9ae2d1%2Ffavicon.ico"
+  },
+  "YouTube": {
+    "image": "logos/youtube.png",
+    "source": "https://www.youtube.com/s/desktop/10f48ce7/img/favicon.ico"
+  },
+  "AI Futures": {
+    "image": "logos/ai-futures.png",
+    "source": "https://substackcdn.com/image/fetch/$s_!22OB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9f987c2f-db07-4bfb-bc19-18cea6b34b55%2Ffavicon.ico"
+  },
+  "Dario Amodei": {
+    "image": "logos/dario-amodei.png",
+    "source": "https://darioamodei.com/icon.png?icon.13yuzt_kd_zr3.png"
+  },
+  "Very Narrow Bridge": {
+    "image": "logos/very-narrow-bridge.png",
+    "source": "https://substackcdn.com/image/fetch/$s_!-q3c!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fda708a2b-5798-40da-a1a6-24b18267ff2b%2Ffavicon.ico"
+  },
+  "Planned Obsolescence": {
+    "image": "logos/planned-obsolescence.png",
+    "source": "https://substackcdn.com/image/fetch/$s_!geUy!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F13b5091b-67d3-4df8-971d-cff16f144398%2Ffavicon.ico"
+  },
+  "Generality Labs": {
+    "image": "logos/generality-labs.png",
+    "source": "https://generality.org/favicon-96x96.png"
+  },
+  "Import AI": {
+    "image": "logos/import-ai.png",
+    "source": "https://substackcdn.com/image/fetch/$s_!ksbh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F031520ec-8765-4d1b-a233-67c6fdb6258a%2Ffavicon.ico"
+  },
+  "Trail of Bits": {
+    "image": "logos/trail-of-bits.png",
+    "source": "https://blog.trailofbits.com/favicon.png"
+  },
+  "Redwood Research": {
+    "image": "logos/redwood-research.png",
+    "source": "https://substackcdn.com/image/fetch/$s_!naEA!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0d382275-365e-4d62-bf76-f59fd0592028%2Ffavicon.ico"
+  },
+  "arXiv": {
+    "image": "logos/arxiv.png",
+    "source": "https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png"
+  },
+  "The Hinton Lectures": {
+    "image": "logos/hinton-lectures.png",
+    "source": "https://yt3.ggpht.com/8kv4RZAW-SqSaCzKS-_ibxHI4AKdY6bbRW7T59jwBgnSLSCYEppU3Ehivp93G9X5MAxNYvYAhFw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Google DeepMind": {
+    "image": "logos/google-deepmind.png",
+    "source": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/icons/google_deepmind_2x_96dp.png"
+  },
+  "Meta": {
+    "image": "logos/meta.png",
+    "source": "https://about.fb.com/wp-content/uploads/2021/10/meta-favicon.png?fit=16%2C16"
+  },
+  "xAI": {
+    "image": "logos/xai.png",
+    "source": "https://spacexsi.com/favicon.ico?favicon.20vf3wo2fe309.ico?dpl=06d761ba48cd7fb2b255ea0cfde22b828941e284"
+  },
+  "Qwen": {
+    "image": "logos/qwen.png",
+    "source": "https://qwenlm.github.io/favicon.png"
+  },
+  "Kimi": {
+    "image": "logos/kimi.png",
+    "source": "https://www.kimi.com/favicon.ico?favicon.2xose2uy8nlv4.ico"
+  },
+  "MiniMax": {
+    "image": "logos/minimax.png",
+    "source": "https://www.minimax.io/favicon.ico"
+  },
+  "Mistral": {
+    "image": "logos/mistral.png",
+    "source": "https://mistral.ai/favicon.ico"
+  },
+  "AI Futures Project": {
+    "image": "logos/ai-futures-project.png",
+    "source": "https://ai-2027.com/favicon.png"
+  },
+  "Leopold Aschenbrenner": {
+    "image": "logos/leopold-aschenbrenner.png",
+    "source": "https://situational-awareness.ai/wp-content/uploads/2024/06/cropped-Untitled-design-1-32x32.png"
+  },
+  "Lex Fridman": {
+    "image": "logos/lex-fridman.png",
+    "source": "https://lexfridman.com/wordpress/wp-content/uploads/2017/06/cropped-lex-favicon-4-1-32x32.png"
+  }
+}

@@ -3,243 +3,2832 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Reading List</title>
+<title>Pablo's AI Safety Reading List</title>
+<link rel="icon" type="image/png" href="pablo-favicon.png">
 <style>
-:root{color-scheme:light;--bg:#f8f8f6;--surface:#fff;--ink:#252924;--muted:#777d74;--line:#e4e6df;--green:#415b44;--light:#eff4ed;--shadow:0 6px 24px #26362308}
+:root{color-scheme:light;--bg:#f4ddc7;--paper:#fff5e8;--cell:#f9e5d3;--ink:#292421;--muted:#a37656;--accent:#bf6834;--accent-dark:#995024;--line:#dfb99b;--fade:#eecfb4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:1390px;margin:auto;padding:40px 32px 32px}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}
-.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.9px;color:var(--green);text-transform:uppercase;margin-bottom:6px}
-h1{font-size:clamp(29px,4vw,39px);line-height:1.1;letter-spacing:-1.6px;margin:0;font-weight:650}
-h2{font-size:20px;letter-spacing:-.4px;margin:0;font-weight:650}
-h3{font-size:17px;line-height:1.35;letter-spacing:-.2px;margin:8px 0}
-.muted{color:var(--muted);font-size:12px}
-.sub{margin:10px 0 0;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-button{color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #6f9576;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;font-weight:550;min-height:39px}
-.btn:hover{background:#f4f6f1}
-.primary{background:var(--green);color:white;border-color:var(--green)}
-.primary:hover{background:#344a37}
-.top-actions{display:flex;align-items:center;gap:8px}
-.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(305px,1fr);gap:20px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
-.calendar-head{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 20px}
-.month-nav{display:flex;gap:5px;align-items:center}
-.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;background:white;font-size:19px;line-height:1}
-.icon-btn:hover{background:var(--light)}
-.today-btn{background:transparent;border:0;color:var(--muted);font-size:12px;padding:7px 10px}
-.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.weekdays{border-top:1px solid var(--line);background:#fafbf8}
-.weekdays>div{padding:10px;color:var(--muted);font-size:11px;text-align:left;font-weight:600}
-.day{min-height:111px;width:100%;border:0;border-top:1px solid var(--line);border-right:1px solid var(--line);text-align:left;background:#fff;display:flex;flex-direction:column;align-items:flex-start;padding:8px 7px;gap:5px;position:relative;overflow:hidden}
-.day:nth-child(7n){border-right:0}
-.day.other-month{background:#fcfcfa;color:#a8ada5}
-.day:hover{background:#f8faf6}
-.day.selected{background:#f2f6ee;box-shadow:inset 0 0 0 2px var(--green)}
-.date-num{font-size:12px;font-weight:600;line-height:23px;text-align:center;min-width:23px;border-radius:100%}
-.day.today .date-num{background:var(--green);color:white}
-.cell-entry{display:flex;align-items:flex-start;gap:4px;font-size:11px;line-height:1.3;background:#e8eee4;color:#344a37;border-radius:4px;padding:5px 5px;width:100%;min-width:0}
-.cell-entry.watched{background:#f1f2ee;color:#838b7d}
-.cell-entry span:last-child{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.cell-entry .status-dot{flex:none;width:6px;height:6px;background:#66865e;border-radius:50%;margin-top:4px}
-.cell-entry.watched .status-dot{background:#a4a9a0}
-.more{font-size:10px;color:var(--muted);margin:0 4px}
-.calendar-foot{border-top:1px solid var(--line);padding:11px 17px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
-.dot{height:8px;width:8px;border-radius:50%;display:inline-block;background:#66865e;margin-right:5px}
-.detail{min-width:0}
-.detail-head{padding:19px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.entries{padding:0 20px}
-.entry{padding:20px 0;border-bottom:1px solid var(--line)}
-.entry:last-child{border-bottom:0}
-.tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tag{background:var(--light);color:var(--green);border-radius:5px;font-size:11px;font-weight:600;padding:3px 7px}
-.time{font-size:11px;color:var(--muted)}
-.entry-link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--green);font-size:12px;font-weight:600;margin:2px 0 15px}
-.entry-link:hover{text-decoration:underline}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:7px;background:#fafbf8;padding:9px 11px;font-size:12px;margin-bottom:14px}
-.switch{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
-.switch input{position:absolute;opacity:0;width:38px;height:23px;right:0}
-.slider{display:inline-block;width:36px;height:21px;border-radius:20px;background:#c9cec5;position:relative;transition:background .15s}
-.slider:after{content:"";position:absolute;background:white;width:15px;height:15px;left:3px;top:3px;border-radius:50%;transition:transform .15s}
-.switch input:checked + .slider{background:var(--green)}
-.switch input:checked + .slider:after{transform:translateX(15px)}
-.switch input:focus-visible + .slider{outline:2px solid #6f9576;outline-offset:3px}
-.switch-state{font-weight:550;color:var(--muted)}
-.field-label{display:block;color:#434940;font-weight:600;font-size:12px;margin:10px 0 5px}
-textarea,input[type=text],input[type=url],input[type=date],select{width:100%;border:1px solid #dfe3da;border-radius:7px;background:white;color:var(--ink);padding:9px 10px}
-textarea{resize:vertical;min-height:82px;line-height:1.5}
-textarea::placeholder{color:#9ba198}
-.entry-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
-.text-btn{border:0;background:transparent;color:var(--green);padding:3px 4px;font-size:12px;font-weight:550}
-.text-btn:hover{text-decoration:underline}
-.delete-btn{color:#92605a}
-.empty{padding:36px 0 44px;text-align:center;color:var(--muted)}
-.empty p{margin:0 0 12px}
-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px;color:var(--muted);font-size:11px}
-.footer-actions{display:flex;gap:10px}
-dialog{border:1px solid var(--line);border-radius:13px;max-width:min(460px,calc(100vw - 28px));width:100%;box-shadow:0 15px 70px #26312325;padding:24px;color:var(--ink)}
-dialog::backdrop{background:#28342a4d}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-actions{margin-top:20px;display:flex;justify-content:flex-end;gap:8px}
-#save-status{min-width:84px;text-align:right}
-@media(max-width:980px){main{padding:26px 20px}.layout{grid-template-columns:1fr}.day{min-height:105px}.detail{scroll-margin:10px}.entries{padding:0 19px}}
-@media(max-width:560px){main{padding:23px 10px}header{align-items:flex-start;gap:8px;padding:0 3px;margin-bottom:16px}.sub{font-size:12px}.top-actions{margin-top:6px}.btn{padding:7px 9px;font-size:12px;min-height:34px}.calendar-head{padding:13px 10px}.calendar-head h2{font-size:18px}.weekdays>div{font-size:10px;text-align:center;padding:8px 0}.day{padding:4px 2px;min-height:82px;gap:3px}.date-num{font-size:11px;line-height:19px;min-width:19px}.cell-entry{font-size:9px;padding:3px;gap:2px}.cell-entry span:last-child{-webkit-line-clamp:2}.cell-entry .status-dot{width:4px;height:4px;margin-top:3px}.calendar-foot{padding:9px 10px;font-size:10px}.detail-head{padding:15px 14px}.entries{padding:0 14px}.entry{padding:15px 0}footer{padding:0 4px}.form-row{grid-template-columns:1fr}}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+main{height:100%;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:25px clamp(12px,2.7vw,38px) 20px;gap:0;max-width:1920px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:9px 14px;padding:0 0 17px}
+h1{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(22px,3vw,40px);font-weight:600;line-height:1.12;letter-spacing:-1.4px}
+.month-nav{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.period-heading{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;margin-right:8px}
+.period-total{font-size:12px;font-weight:550;color:var(--muted);margin:0}
+.period-total:empty{display:none}
+.day-total{margin-left:auto;font-size:10px;font-weight:550;color:var(--muted);white-space:nowrap}
+.calendar.weekly .day-total{font-size:12px}
+@media(max-width:740px){.period-heading{gap:4px}.period-total{font-size:10px;margin-right:3px}.day-total{font-size:7px}.calendar.weekly .day-total{font-size:9px;margin-left:0}}
+#month-label{margin:0 0 0 0;font-size:clamp(15px,1.8vw,24px);font-weight:600;letter-spacing:-.5px;white-space:nowrap}
+.filter-tools{display:flex;align-items:center;gap:8px;flex:none}
+.filter-wrap,.search-wrap{position:relative}
+#filter-picker{height:34px;max-width:145px;font:inherit;font-size:12px;font-weight:600;border:1px solid #d9a37c;border-radius:7px;background:#f2c9a7;color:var(--accent-dark);padding:4px 7px;cursor:pointer}
+@media(max-width:740px){#filter-picker{height:28px;font-size:10px;max-width:113px}}
+.filter-button{display:flex;align-items:center;gap:5px;min-height:34px;border:1px solid #d9a37c;border-radius:7px;background:#f2c9a7;color:var(--accent-dark);padding:5px 8px;font-size:12px;font-weight:600}
+.filter-button.active{background:var(--accent);color:#fff}
+.filter-button svg{width:15px;height:15px}
+.filter-menu{position:absolute;top:40px;left:0;z-index:5;width:235px;background:#fff5e8;border:1px solid #d9ad87;border-radius:10px;padding:12px;box-shadow:0 6px 25px #71431b2b}
+.filter-menu[hidden],.search-results[hidden]{display:none}
+.filter-menu label{display:block;font-size:11px;font-weight:650;margin:7px 0 3px}
+.filter-menu select{width:100%;font:inherit;font-size:12px;padding:6px;border:1px solid var(--line);background:#fffaf3;color:var(--ink);border-radius:5px}
+.clear-filter{border:0;background:transparent;color:var(--accent-dark);font-weight:600;font-size:12px;padding:10px 0 0}
+#search-input{width:125px;height:34px;border:1px solid #d9a37c;border-radius:7px;background:#fff0e2;padding:0 9px;font-size:12px;outline-offset:2px}
+.search-results{position:absolute;top:40px;right:0;width:min(420px,88vw);max-height:55vh;overflow:auto;background:#fff5e8;border:1px solid #d9ad87;border-radius:9px;box-shadow:0 6px 25px #71431b2b;z-index:6;padding:5px}
+.search-result{display:flex;align-items:center;gap:8px;border:0;background:transparent;border-radius:5px;text-align:left;width:100%;padding:8px;font-size:12px}
+.search-result:hover{background:#f2d5bb}
+.search-result-content{min-width:0;flex:1}
+.search-result-title{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-result-meta{font-size:10px;color:var(--muted);display:block}
+.search-empty{color:var(--muted);padding:10px;font-size:12px}
+@media(max-width:740px){.filter-tools{gap:4px}.filter-button{min-height:28px;padding:4px 6px;font-size:10px}#search-input{height:28px;width:100px;font-size:11px}.filter-menu{left:0}.search-results{right:0}.title-group{gap:6px}}
+.profile-photo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:1px solid #d9b696}
+@media(max-width:740px){.profile-photo{width:29px;height:29px}h1{gap:6px}}
+.title-group{display:flex;align-items:center;gap:13px;min-width:0;flex-shrink:0}
+.view-toggle{--segment:65px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,var(--segment));align-items:center;background:#f0ceb2;border:1px solid #d9a37c;padding:3px;border-radius:999px;flex:none}
+.view-toggle::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:var(--segment);border-radius:999px;background:var(--accent);transition:transform .28s cubic-bezier(.2,.75,.3,1)}
+.view-toggle[data-view="month"]::before{transform:translateX(var(--segment))}
+.view-toggle[data-view="week"]::before{transform:translateX(calc(var(--segment)*2))}
+.view-toggle button{border:0;border-radius:999px;padding:6px 0;font-size:12px;font-weight:600;background:transparent;color:var(--accent-dark);line-height:1.25;transition:color .18s ease}
+.view-toggle button[aria-pressed="true"]{color:#fff7ec}
+.view-toggle button:hover:not([aria-pressed="true"]){color:#713615}
+@media(max-width:1350px){header{flex-wrap:wrap}.title-group{gap:14px;flex-wrap:wrap}.month-nav{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.view-toggle::before,.view-toggle button{transition:none}}
+.weekdays.yearly-hidden{display:none}
+main:has(.calendar.yearly){grid-template-rows:auto minmax(0,1fr)}
+.calendar.yearly{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:9px}
+.mini-month{min-width:0;min-height:0;border:1px solid var(--line);background:var(--cell);border-radius:8px;padding:8px 12px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:3px;text-align:left;color:var(--ink);overflow:hidden}
+.mini-month:hover{background:#fff0e2;border-color:var(--accent)}
+.mini-title{font-size:13px;font-weight:650}
+.mini-week,.mini-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.mini-week{color:var(--muted);font-size:9px;text-align:center}
+.mini-grid{grid-template-rows:repeat(6,minmax(0,1fr));min-height:0}
+.mini-date{color:#9d795b;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(8px,1vw,12px);line-height:1;min-height:0;border-radius:4px}
+.mini-date{flex-direction:column;justify-content:flex-start;gap:1px;padding-top:1px;overflow:hidden}
+.mini-date.has-items{font-weight:650;color:var(--ink);background:transparent}
+.mini-logos{display:flex;justify-content:center;align-items:center;gap:2px;width:max-content;max-width:100%;height:14px;min-height:0;overflow:visible;background:#eac9ad;border-radius:999px;padding:1px 3px}.mini-logo-badge{width:13px;height:13px;min-width:0;flex:0 1 13px;display:grid;place-items:center;border-radius:0;background:transparent;padding:1px;overflow:visible}
+.mini-logos .source-logo,.mini-logos .source-generic{width:100%;height:100%;min-width:0;max-width:10px;max-height:10px;object-fit:contain;border-radius:0}
+.mini-logos .source-generic svg{width:10px;height:10px}
+@media(max-width:740px){.mini-date{gap:0;padding-top:0}.mini-logos{height:6px;gap:0;padding:0 1px}.mini-logo-badge{height:6px;width:6px;flex-basis:6px;padding:.5px}.mini-logos .source-logo,.mini-logos .source-generic,.mini-logos .source-generic svg{width:100%;height:100%;max-width:5px;max-height:5px}}
+
+
+.mini-date.is-today{box-shadow:inset 0 0 0 1px var(--accent)}
+@media(max-width:740px){.calendar.yearly{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:4px}.mini-month{padding:3px 5px;gap:1px;border-radius:5px}.mini-title{font-size:10px}.mini-week{font-size:6px}.mini-date{font-size:7px;border-radius:2px}.mini-week,.mini-grid{gap:0}}
+@media(max-height:600px){.mini-month{padding:3px 8px;gap:1px}.mini-title{font-size:10px}.mini-week{font-size:7px}.mini-date{font-size:8px}}
+.calendar.weekly .day-top{height:34px;min-height:34px;margin-bottom:8px}
+.calendar.weekly .date-num{font-size:19px;line-height:28px;min-width:28px}
+.calendar.weekly .day-items{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.calendar.weekly .preview-card{height:auto;flex:0 1 auto;aspect-ratio:1.45;max-height:calc((100% - 30px)/4)}
+.calendar.weekly .thumb-title{font-size:13px}
+.calendar.weekly .meta{font-size:12px}
+.calendar.weekly .meta svg{width:16px;height:16px}
+@media(max-width:740px){
+ .title-group{gap:8px;width:100%}.view-toggle{--segment:49px;padding:2px}
+ .view-toggle::before{top:2px;bottom:2px;left:2px}.view-toggle button{font-size:10px;padding:5px 0}
+ .calendar.weekly .day{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px;padding:5px}
+ .calendar.weekly .day-top{flex-direction:column;justify-content:center;align-items:flex-start;height:100%;margin:0;gap:2px}
+ .calendar.weekly .date-num{font-size:15px;line-height:23px;min-width:23px}
+ .calendar.weekly .date-num::before{content:attr(data-weekday);display:block;font-size:9px;line-height:12px;font-weight:500;color:var(--muted)}
+ .calendar.weekly .today .date-num::before{color:#fff}
+ .calendar.weekly .day-items{display:flex;flex-direction:row;gap:4px;overflow:hidden}
+ .calendar.weekly .preview-card{height:100%;width:calc((100% - 12px)/4);max-height:100%;aspect-ratio:auto;flex:0 1 auto}
+ .calendar.weekly .meta{font-size:9px}
+ .calendar.weekly .meta svg{width:10px;height:10px}
+ .calendar.weekly .thumb-title{font-size:9px}
+ .weekdays.weekly-mobile{display:none}
+ main:has(.calendar.weekly){grid-template-rows:auto minmax(0,1fr)}
+}
+.icon-btn{width:38px;height:38px;border-radius:8px;background:#f2c9a7;border:1px solid #d9a37c;display:grid;place-items:center;padding:0;color:var(--accent-dark)}
+.icon-btn:hover{background:#e9b78e}
+.icon-btn svg{width:20px;height:20px}
+.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);padding-bottom:8px}
+.weekdays>div{text-align:center}
+.calendar{min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:5px}
+.day{display:flex;flex-direction:column;min-width:0;min-height:0;padding:6px 7px 7px;border:1px solid #e0bda0;border-radius:8px;background:var(--cell);overflow:hidden}
+.day.other-month{opacity:.43;background:#f1d9c3}
+.day.today{border:1.5px solid var(--accent)}
+.day-top{display:flex;align-items:center;justify-content:space-between;gap:4px;height:22px;min-height:22px;margin-bottom:3px}
+.date-num{font-weight:600;font-size:12px;line-height:20px;min-width:22px;text-align:left}
+.today .date-num{display:grid;place-items:center;border-radius:10px;color:#fff;background:var(--accent);text-align:center}
+.day-items{flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:4px}
+.day-items.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day-items.many{grid-template-rows:repeat(2,minmax(0,1fr))}
+.preview-card{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;gap:2px;border:0;text-align:left;background:transparent;color:var(--ink);border-radius:5px;overflow:hidden}
+.preview-card:hover{background:#ebc8ac;box-shadow:0 0 0 2px #d5976f}
+.preview-card.completed{opacity:1}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#a6a6a4;flex:none;display:inline-block}
+.completed .status-dot{background:#408a55}
+.month-row{display:grid;grid-template-columns:15px minmax(0,1fr) auto 8px;align-items:center;gap:4px;width:100%;min-width:0;min-height:19px;height:23px;max-height:100%;border:1px solid #efd6bf;border-radius:4px;background:#fff0e2;text-align:left;padding:3px 4px;color:var(--ink);overflow:hidden}
+.month-row:hover{background:#f8ddc6;box-shadow:0 0 0 1px #cc9063}
+.month-title{min-width:0;display:flex;align-items:center;gap:4px;overflow:hidden;font-size:11px;font-weight:550}
+.month-title .text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.month-duration{font-size:10px;color:#8b5635;white-space:nowrap;line-height:1}
+.source-logo{width:14px;height:14px;display:block;object-fit:contain;flex:none;border-radius:2px}
+.source-generic svg{width:14px;height:14px}
+.calendar:not(.weekly) .day-items{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.calendar:not(.weekly) .day-items .month-row{flex:0 1 23px}
+.meta .time-with-status{display:flex;align-items:center;gap:5px;overflow:visible}
+@media(max-width:740px){
+ .month-row{grid-template-columns:11px minmax(0,1fr) 6px;grid-template-rows:auto auto;gap:1px 2px;padding:2px;height:33px;min-height:18px}
+ .month-title{grid-column:2/-1;font-size:8px;gap:2px}
+ .month-duration{grid-column:1/3;font-size:8px;overflow:hidden;text-overflow:ellipsis}
+ .source-logo,.source-generic svg{width:10px;height:10px}
+ .status-dot{width:5px;height:5px}
+ .calendar:not(.weekly) .day-items .month-row{flex:0 1 33px}
+}
+@media(max-height:630px){.month-row{height:20px;min-height:15px;padding:1px 3px}.calendar:not(.weekly) .day-items .month-row{flex:0 1 20px}.month-title{font-size:10px}.month-duration{font-size:9px}.source-logo{width:12px;height:12px}}
+
+.thumb{position:relative;display:grid;align-items:center;justify-items:center;min-width:0;min-height:0;overflow:hidden;border-radius:5px;background:#efc9a6;border:1px solid #e2b799}
+.thumb img{display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;object-position:center}
+.thumb.has-image{background:#fff0e2}
+.thumb.fallback{padding:3px 5px}
+.thumb-title{font-size:clamp(8px,.8vw,12px);font-weight:600;line-height:1.12;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;font-size:clamp(8px,.85vw,11px);font-weight:550;line-height:1.1;padding:1px 2px;color:#8b5635}
+.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.meta svg{flex:none;width:13px;height:13px}
+.more-btn{border:0;padding:1px 4px;border-radius:5px;background:#edc6a6;color:var(--accent-dark);font-size:10px;line-height:17px;font-weight:600;white-space:nowrap}
+.more-btn:hover{background:#dba880}
+.drawer{margin:0 0 0 auto;inset:0 0 0 auto;height:100%;height:100dvh;max-height:none;width:min(450px,100vw);max-width:100vw;border:0;border-left:1px solid var(--line);padding:0;background:var(--paper);color:var(--ink);box-shadow:-12px 0 50px #74432330;overflow:hidden}
+.drawer[open]{display:flex;flex-direction:column;animation:slide-in .18s ease-out}
+.drawer::backdrop{background:#56341b25}
+@keyframes slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 21px;border-bottom:1px solid var(--line);gap:12px;flex:none}
+.drawer-date{font-size:12px;font-weight:600;color:var(--muted)}
+.drawer-body{overflow:auto;overscroll-behavior:contain;padding:20px 23px 32px;min-height:0}
+.drawer-image{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:18px}
+.eyebrow{font-size:11px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.eyebrow svg{width:15px;height:15px}
+.full-duration{color:var(--muted);font-size:12px;margin:3px 0 8px}
+h2{margin:8px 0 12px;font-size:25px;line-height:1.22;font-weight:650;letter-spacing:-.65px}
+.source-link{color:var(--accent-dark);text-decoration:none;font-weight:600;font-size:13px;display:inline-block;margin-bottom:19px}
+.source-link:hover{text-decoration:underline}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:7px;background:#f9e4cf;margin-bottom:17px;font-size:13px}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
+.switch input{position:absolute;opacity:0;right:0;width:39px;height:23px}
+.slider{display:inline-block;width:38px;height:22px;border-radius:20px;background:#d4ad8b;position:relative;transition:background .15s}
+.slider:after{content:"";position:absolute;background:#fff9f0;width:16px;height:16px;left:3px;top:3px;border-radius:50%;transition:transform .15s}
+.switch input:checked+.slider{background:var(--accent)}
+.switch input:checked+.slider:after{transform:translateX(16px)}
+.switch input:focus-visible+.slider{outline:2px solid var(--accent-dark);outline-offset:3px}
+.field-label{font-size:12px;font-weight:600;margin:15px 0 6px;display:block}
+textarea{width:100%;min-height:110px;resize:vertical;padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:#fffaf3;line-height:1.5}
+textarea::placeholder{color:#b18d70}
+.save-error{color:#b03f20;font-size:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:740px){main{padding:10px 12px 12px;gap:0}header{flex-wrap:wrap;padding-bottom:15px;gap:10px}h1{font-size:23px;letter-spacing:-.8px}.month-nav{margin-left:auto;gap:5px}#month-label{font-size:16px;margin-right:4px}.icon-btn{width:31px;height:31px}.icon-btn svg{width:17px;height:17px}.calendar{gap:3px}.day{padding:3px 3px 4px;border-radius:5px}.day-top{height:18px;min-height:18px;margin-bottom:2px}.date-num{font-size:11px;min-width:18px;line-height:18px}.weekdays{font-size:10px}.day-items{gap:3px}.day-items.multi{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}.meta{font-size:8px;padding:0;gap:1px}.meta svg{width:10px;height:10px}.more-btn{font-size:8px;line-height:14px;padding:0 3px}.thumb-title{font-size:8px;-webkit-line-clamp:2}.drawer-body{padding:16px}.drawer-head{padding:10px 16px}}
+@media(max-height:570px){main{padding:8px 14px}header{padding-bottom:9px}h1{font-size:21px}.weekdays{padding-bottom:4px}.calendar{gap:3px}.day-top{height:16px;min-height:16px;margin-bottom:1px}.day{padding:2px 4px}.date-num{line-height:16px;font-size:10px}.meta{font-size:8px}.meta svg{width:10px;height:10px}.preview-card{gap:0}}
+@media(prefers-reduced-motion:reduce){.drawer[open]{animation:none}}
 </style>
 </head>
 <body>
 <main>
 <header>
- <div><div class="eyebrow">Personal library</div><h1>AI Reading List</h1><p class="sub" id="progress"></p></div>
- <div class="top-actions"><button class="btn primary" id="new-entry" type="button">＋ Add entry</button></div>
+<div class="title-group"><h1><img class="profile-photo" src="pablo-profile.jpg" alt="" width="40" height="40"><span>Pablo's AI Safety Reading List</span></h1>
+<div class="view-toggle" data-view="month" role="group" aria-label="Calendar view"><button id="year-view" aria-pressed="false">Year</button><button id="month-view" aria-pressed="true">Month</button></div><div class="filter-tools">
+<div class="filter-wrap"><label class="sr-only" for="filter-picker">Filter entries</label><select id="filter-picker" aria-label="Filter entries"><option value="">All</option><option value="must">Absolute Must Read</option><option value="models">Model Releases</option><option value="articles">Articles &amp; Papers</option><option value="podcasts">Podcasts</option><option value="videos">Videos</option></select></div>
+<div class="search-wrap"><label class="sr-only" for="search-input">Search the reading list</label><input type="search" id="search-input" placeholder="Search…" autocomplete="off"><div id="search-results" class="search-results" hidden></div></div></div></div>
+<nav class="month-nav" aria-label="Calendar navigation">
+<div class="period-heading"><h2 id="month-label"></h2><span id="period-total" class="period-total" aria-label="Total reading and viewing time"></span></div>
+
+<button class="icon-btn" id="prev" aria-label="Previous month" title="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button class="icon-btn" id="next" aria-label="Next month" title="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</nav>
 </header>
-<div class="layout">
- <section class="panel" aria-label="Publication calendar">
-  <div class="calendar-head"><h2 id="month-label"></h2><nav class="month-nav" aria-label="Calendar navigation"><button class="today-btn" id="today" type="button">Today</button><button class="icon-btn" id="prev" type="button" aria-label="Previous month">‹</button><button class="icon-btn" id="next" type="button" aria-label="Next month">›</button></nav></div>
-  <div class="weekdays" aria-hidden="true"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
-  <div id="calendar" class="calendar"></div>
-  <div class="calendar-foot"><span><span class="dot"></span>Unread / unwatched</span><span id="month-count"></span></div>
- </section>
- <section class="panel detail" id="detail" aria-label="Selected day entries">
-  <div class="detail-head"><div><div class="eyebrow">Selected day</div><h2 id="day-label"></h2></div><button class="btn" type="button" id="add-on-day">＋ Add</button></div>
-  <div class="entries" id="entries"></div>
- </section>
-</div>
-<footer><span>Notes and status save in this browser. Reading time: 200 words/min; video runtimes rounded.</span><div class="footer-actions"><button class="text-btn" id="export" type="button">Export backup</button><button class="text-btn" id="import" type="button">Import backup</button><input type="file" id="file" accept=".json,application/json" hidden><span id="save-status" role="status" aria-live="polite"></span></div></footer>
+<div class="weekdays" aria-hidden="true"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+<div id="calendar" class="calendar" aria-label="Publication calendar"></div>
+<p class="sr-only" id="save-status" role="status" aria-live="polite"></p>
 </main>
-<dialog id="entry-dialog" aria-labelledby="modal-heading">
-<form id="entry-form">
-<h2 id="modal-heading">Add entry</h2>
-<label class="field-label" for="entry-title">Title</label><input id="entry-title" type="text" required maxlength="250">
-<label class="field-label" for="entry-url">Source link</label><input id="entry-url" type="url" required placeholder="https://…">
-<div class="form-row"><div><label class="field-label" for="entry-date">Publication date</label><input type="date" id="entry-date" required></div><div><label class="field-label" for="entry-type">Format</label><select id="entry-type"><option value="Article">Article</option><option value="Video">Video</option><option value="Podcast">Podcast</option><option value="Paper">Paper</option></select></div></div>
-<div class="form-row"><div><label class="field-label" for="entry-source">Source</label><input id="entry-source" type="text" list="sources" placeholder="METR, 80,000 Hours…" maxlength="60"><datalist id="sources"><option>METR</option><option>80,000 Hours</option><option>Dwarkesh</option></datalist></div><div><label class="field-label" for="entry-duration">Reading / watch time</label><input id="entry-duration" type="text" placeholder="e.g. 25 min" maxlength="100"></div></div>
-<div class="form-actions"><button type="button" class="btn" id="cancel">Cancel</button><button type="submit" class="btn primary">Save entry</button></div>
-</form>
+<dialog id="drawer" class="drawer" aria-labelledby="entry-heading">
+<div class="drawer-head"><span class="drawer-date" id="entry-date"></span><button class="icon-btn" id="close" aria-label="Close details" title="Close details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
+<div class="drawer-body" id="drawer-body"></div>
 </dialog>
 <script>
 "use strict";
-const SEED=[
- {id:"metr-alignment-2026-12-22",date:"2026-12-22",title:"Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",source:"METR",url:"https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#contents",type:"Article",duration:"20 min summary · 3h 12m main report",read:false,takeaways:"",notes:""},
- {id:"metr-control-2026-12-22",date:"2026-12-22",title:"Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",source:"METR",url:"https://metr.org/blog/2026-12-22-anthropic-control-assessment/",type:"Article",duration:"13 min summary · 1h 50m main report",read:false,takeaways:"",notes:""},
- {"id": "metr-hawk-2026-12-17", "date": "2026-12-17", "title": "Open-Source Agent Evaluation Platform", "source": "METR", "url": "https://metr.org/blog/2026-12-17-hawk/", "type": "Article", "duration": "~6 min · 1,110 words", "read": false, "takeaways": "", "notes": ""},
- {"id": "metr-monitorability-2026-12-15", "date": "2026-12-15", "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions", "source": "METR", "url": "https://metr.org/blog/2026-12-15-monitorability/", "type": "Article", "duration": "~13–14 min · 2,685 words", "read": false, "takeaways": "", "notes": ""},
- {"id": "80k-nick-beckstead-2026-12-21", "date": "2026-12-21", "title": "#261 – These 2 bills are the best AI regulations ever proposed to prevent rogue AI | Nick Beckstead", "source": "80,000 Hours", "url": "https://80000hours.org/podcast/episodes/nick-beckstead-california-ai-regulation/", "type": "Video", "duration": "1h 56m", "read": false, "takeaways": "", "notes": ""},
- {"id": "80k-chip-audits-2026-12-17", "date": "2026-12-17", "title": "How chip audits could verify an AI slowdown without waiting for governments to act", "source": "80,000 Hours", "url": "https://80000hours.org/podcast/episodes/verify-ai-slowdown-vcad/", "type": "Video", "duration": "15 min", "read": false, "takeaways": "", "notes": ""},
- {"id": "dwarkesh-sergey-levine-2026-12-22", "date": "2026-12-22", "title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?", "source": "Dwarkesh", "url": "https://www.dwarkesh.com/p/sergey-levine-2", "type": "Video", "duration": "1h 11m", "read": false, "takeaways": "", "notes": ""},
- {"id": "dwarkesh-kokotajlo-erdil-2026-11-27", "date": "2026-11-27", "title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil", "source": "Dwarkesh", "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil", "type": "Video", "duration": "1h 36m", "read": false, "takeaways": "", "notes": ""},
- {"id": "openai-safety-cases-2026-12-22", "date": "2026-12-22", "title": "An update on OpenAI’s approach to safety cases", "source": "OpenAI", "url": "https://openai.com/index/openai-safety-cases-update/", "type": "Article", "duration": "~10 min · 2,066 words", "read": false, "takeaways": "", "notes": ""},
- {"id": "openai-human-understanding-2026-12-14", "date": "2026-12-14", "title": "Preserving human understanding in the age of superintelligence", "source": "OpenAI", "url": "https://openai.com/index/preserving-human-understanding/", "type": "Article", "duration": "~8 min · 1,652 words", "read": false, "takeaways": "", "notes": ""},
- {"id": "anthropic-risk-report-2026-12-10", "date": "2026-12-10", "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report", "source": "Anthropic", "url": "https://www.anthropic.com/news/risk-report-updates", "type": "Article", "duration": "~4 min · 877 words", "read": false, "takeaways": "", "notes": ""},
- {"id": "anthropic-aligning-claude-2026-12-21", "date": "2026-12-21", "title": "Sharing our current approach to aligning Claude", "source": "Anthropic", "url": "https://www.anthropic.com/research/aligning-claude", "type": "Article", "duration": "~2 min · 391 words", "read": false, "takeaways": "", "notes": ""}
+const SEED = [
+  {
+    "id": "metr-alignment-2026-12-22",
+    "date": "2026-12-22",
+    "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#contents",
+    "type": "Article",
+    "duration": "3h 12m",
+    "fullDuration": "9h 53m",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "metr-control-2026-12-22",
+    "date": "2026-12-22",
+    "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "type": "Article",
+    "duration": "1h 50m",
+    "fullDuration": "3h 38m",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "80k-nick-beckstead-2026-12-21",
+    "date": "2026-12-21",
+    "title": "#261 – These 2 bills are the best AI regulations ever proposed to prevent rogue AI | Nick Beckstead",
+    "source": "80,000 Hours",
+    "url": "https://80000hours.org/podcast/episodes/nick-beckstead-california-ai-regulation/",
+    "type": "Video",
+    "duration": "1h 56m",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "80k-chip-audits-2026-12-17",
+    "date": "2026-12-17",
+    "title": "How chip audits could verify an AI slowdown without waiting for governments to act",
+    "source": "80,000 Hours",
+    "url": "https://80000hours.org/podcast/episodes/verify-ai-slowdown-vcad/",
+    "type": "Video",
+    "duration": "15 min",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "dwarkesh-sergey-levine-2026-12-22",
+    "date": "2026-12-22",
+    "title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?",
+    "source": "Dwarkesh",
+    "url": "https://www.dwarkesh.com/p/sergey-levine-2",
+    "type": "Video",
+    "duration": "1h 11m",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "dwarkesh-kokotajlo-erdil-2026-11-27",
+    "date": "2026-11-27",
+    "title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+    "source": "Dwarkesh",
+    "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+    "type": "Video",
+    "duration": "1h 36m",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "openai-safety-cases-2026-12-22",
+    "date": "2026-12-22",
+    "title": "An update on OpenAI’s approach to safety cases",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/openai-safety-cases-update/",
+    "type": "Article",
+    "duration": "33m",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "openai-human-understanding-2026-12-14",
+    "date": "2026-12-14",
+    "title": "Preserving human understanding in the age of superintelligence",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/preserving-human-understanding/",
+    "type": "Article",
+    "duration": "~8 min · 1,652 words",
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-4411496933d6a1b6",
+    "date": "2025-10-18",
+    "title": "MoReBench: Evaluating Procedural and Pluralistic Moral Reasoning in Language Models, More than Outcomes",
+    "source": "arXiv",
+    "url": "https://arxiv.org/pdf/2510.16380",
+    "type": "Paper",
+    "read": false,
+    "duration": "31m",
+    "takeaways": "",
+    "notes": "",
+    "fullDuration": "2h 3m"
+  },
+  {
+    "id": "trello-0e74df37464aff48",
+    "date": "2026-07-15",
+    "title": "Forecasting the Remote Labor Index - Generality Labs",
+    "source": "Generality Labs",
+    "url": "https://generality.org/blog/posts/forecasting-the-remote-labor-index/",
+    "type": "Article",
+    "read": false,
+    "duration": "13m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-ebcaed03c200a255",
+    "date": "2026-07-21",
+    "title": "Expenditure Horizon: Measuring Optimization Ability, with an Application to NanoGPT",
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-07-21-expenditure-horizon/",
+    "type": "Article",
+    "read": false,
+    "duration": "38m",
+    "takeaways": "",
+    "notes": "",
+    "fullDuration": "49m"
+  },
+  {
+    "id": "trello-5f83f5347c32a35f",
+    "date": "2026-07-28",
+    "title": "Discovering cryptographic weaknesses with Claude",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+    "type": "Article",
+    "read": false,
+    "duration": "20m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-8b96329aed14643e",
+    "date": "2026-07-30",
+    "title": "Investigating three incidents in our cybersecurity evaluations",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+    "type": "Article",
+    "read": false,
+    "duration": "17m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-f87e14ef06b6e708",
+    "date": "2026-08-13",
+    "title": "Patterns and problems in multiagent systems",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/research/multiagent-systems",
+    "type": "Article",
+    "read": false,
+    "duration": "21m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-8abc3244a14ba63a",
+    "date": "2026-08-24",
+    "title": "Import AI 470: No rights for machines; automating environment generation with SPADE; and building better GPU kernels with Hawkeye",
+    "source": "Import AI",
+    "url": "https://importai.substack.com/p/import-ai-470-no-rights-for-machines",
+    "type": "Article",
+    "read": false,
+    "duration": "20m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-fc6c3c5393420bc6",
+    "date": "2026-08-26",
+    "title": "Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident",
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+    "type": "Article",
+    "read": false,
+    "duration": "1h 44m",
+    "takeaways": "",
+    "notes": "",
+    "fullDuration": "2h 44m"
+  },
+  {
+    "id": "trello-9bc4fb43dadb96af",
+    "date": "2026-08-26",
+    "title": "VMs won't contain cyber-capable agents",
+    "source": "Trail of Bits",
+    "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
+    "type": "Article",
+    "read": false,
+    "duration": "8m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-a9acbff7bd542e61",
+    "date": "2026-08-28",
+    "title": "Automated researchers can reliably mitigate alignment failures",
+    "source": "Anthropic",
+    "url": "https://assets.claude.com/7b1c44894e980876479947dcdd40716278aeeffd.pdf",
+    "type": "Paper",
+    "read": false,
+    "duration": "36m",
+    "takeaways": "",
+    "notes": "",
+    "fullDuration": "2h 13m"
+  },
+  {
+    "id": "trello-ba56be073b7bbe71",
+    "date": "2026-08-28",
+    "title": "The Hugging Face attack surprised me",
+    "source": "Planned Obsolescence",
+    "url": "https://www.planned-obsolescence.org/p/the-hugging-face-attack-surprised",
+    "type": "Article",
+    "read": false,
+    "duration": "8m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-b74188c782fbd754",
+    "date": "2026-08-29",
+    "title": "The Rise and Fall of Agent Civilizations",
+    "source": "Dwarkesh",
+    "url": "https://www.dwarkesh.com/p/openai-huggingface",
+    "type": "Article",
+    "read": false,
+    "duration": "22m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-868e9c17d3e3d337",
+    "date": "2026-08-31",
+    "title": "Dispatches from the AI Security Forum",
+    "source": "Very Narrow Bridge",
+    "url": "https://verynarrowbridge.substack.com/p/a-field-thats-fast-moving-fragile",
+    "type": "Article",
+    "read": false,
+    "duration": "11m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-1793a1d6aeafb2de",
+    "date": "2026-08-31",
+    "title": "Import AI 471: Why Hugging Face worries me; space mining; FIve Eyes on AI",
+    "source": "Import AI",
+    "url": "https://importai.substack.com/p/import-ai-471-why-hugging-face-worries",
+    "type": "Article",
+    "read": false,
+    "duration": "13m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-8ed1599eb95bc766",
+    "date": "2026-08-31",
+    "title": "Improving our alignment and security practices",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/improving-alignment-security-efforts",
+    "type": "Article",
+    "read": false,
+    "duration": "19m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-a7c9733f9a3bd398",
+    "date": "2026-09-17",
+    "title": "Introducing Benchmark Reviews",
+    "source": "Epoch AI",
+    "url": "https://x.com/EpochAIResearch/status/2100704765332394255",
+    "type": "Article",
+    "read": false,
+    "duration": "1m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-357610b53aed5bdb",
+    "date": "2026-10-14",
+    "title": "A proposal for better informing the public about loss-of-control risks from frontier AI development",
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-10-14-better-informing-the-public-about-loss-of-control-risks/",
+    "type": "Article",
+    "read": false,
+    "duration": "18m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-6d019ae1ac282c11",
+    "date": "2026-10-14",
+    "title": "How well can AI play Slay the Spire?",
+    "source": "Epoch AI",
+    "url": "https://epoch.ai/publications/ai-systems-are-improving-rapidly-at-slay-the-spire-and-its-sequel",
+    "type": "Article",
+    "read": false,
+    "duration": "12m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-4a4ac6dd3283dd06",
+    "date": "2026-11-05",
+    "title": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+    "type": "Article",
+    "read": false,
+    "duration": "23m",
+    "takeaways": "",
+    "notes": "",
+    "fullDuration": "1h"
+  },
+  {
+    "id": "trello-bb894dcda3e920bf",
+    "date": "2026-11-05",
+    "title": "The Making of Dario Amodei",
+    "source": "The New York Times",
+    "url": "https://www.nytimes.com/2026/11/05/technology/dario-amodei-anthropic-ai.html",
+    "type": "Article",
+    "read": false,
+    "duration": "",
+    "takeaways": "",
+    "notes": "",
+    "metadataNote": "Paywalled; reading time unavailable."
+  },
+  {
+    "id": "hinton-2026-night-1",
+    "date": "2026-11-09",
+    "title": "Paul Christiano: AI Alignment - What’s Working and What’s Not | The Hinton Lectures 2026 (Night 1)",
+    "source": "The Hinton Lectures",
+    "url": "https://www.youtube.com/watch?v=-Ef0ocEoBCs",
+    "type": "Video",
+    "duration": "1h 30m",
+    "durationSeconds": 5442,
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-930c7b2d4554d129",
+    "date": "2026-11-10",
+    "title": "Paul Christiano: Staying in Control of Self-Improving AI | The Hinton Lectures 2026 (Night 2)",
+    "source": "The Hinton Lectures",
+    "url": "https://www.youtube.com/watch?v=QQUfMHx5Aug",
+    "type": "Video",
+    "duration": "1h 26m",
+    "durationSeconds": 5210,
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "hinton-2026-night-3",
+    "date": "2026-11-11",
+    "title": "Paul Christiano: Governing Transformative AI | The Hinton Lectures 2026 (Night 3)",
+    "source": "The Hinton Lectures",
+    "url": "https://www.youtube.com/watch?v=s0qUNvgFgHg",
+    "type": "Video",
+    "duration": "1h 18m",
+    "durationSeconds": 4726,
+    "read": false,
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-8bfc573c5ddcb674",
+    "date": "2026-11-10",
+    "title": "Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All",
+    "source": "AI Futures",
+    "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+    "type": "Article",
+    "read": false,
+    "duration": "1h 36m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-d388cb3ead7633be",
+    "date": "2026-11-10",
+    "title": "Using peers’ work to gain unauthorized access to OpenAI research infrastructure",
+    "source": "OpenAI",
+    "url": "https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/",
+    "type": "Article",
+    "read": false,
+    "duration": "11m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-b9051abfbb109917",
+    "date": "2026-11-17",
+    "title": "Pacing AI via Compute Reallocation",
+    "source": "Pacing AI",
+    "url": "https://pacing-ai.com/",
+    "type": "Article",
+    "read": false,
+    "duration": "24m",
+    "takeaways": "",
+    "notes": "",
+    "fullDuration": "27m"
+  },
+  {
+    "id": "trello-184d931227f2504d",
+    "date": "2026-11-18",
+    "title": "The silent consensus",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/the-silent-consensus/",
+    "type": "Article",
+    "read": false,
+    "duration": "14m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-7137582ce07d7867",
+    "date": "2026-11-30",
+    "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+    "source": "Dario Amodei",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "type": "Article",
+    "read": false,
+    "duration": "24m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-ed36a6f663ddfbb0",
+    "date": "2026-11-30",
+    "title": "People must remain in control of the future",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+    "type": "Article",
+    "read": false,
+    "duration": "4m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-f8fbb61ec7cbbedb",
+    "date": "2026-12-01",
+    "title": "Reacting to Dario’s “We Must Pace the Frontier, Part 2”",
+    "source": "AI Futures",
+    "url": "https://blog.aifutures.org/p/reacting-to-darios-we-must-pace-the",
+    "type": "Article",
+    "read": false,
+    "duration": "19m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-945434b71ed25cba",
+    "date": "2026-12-03",
+    "title": "How we measure alignment",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/how-we-measure-alignment/",
+    "type": "Article",
+    "read": false,
+    "duration": "8m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "trello-c8d864f0a976d222",
+    "date": "2026-12-09",
+    "title": "Pretraining data can play a large role in misalignment",
+    "source": "Anthropic",
+    "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+    "type": "Article",
+    "read": false,
+    "duration": "33m",
+    "takeaways": "",
+    "notes": "",
+    "fullDuration": "1h 3m"
+  },
+  {
+    "id": "trello-fd601673258a4804",
+    "date": "2026-12-23",
+    "title": "My personal takes on METR’s alignment assessment of Anthropic models",
+    "source": "Redwood Research",
+    "url": "https://blog.redwoodresearch.org/p/my-personal-takes-on-metrs-alignment",
+    "type": "Article",
+    "read": false,
+    "duration": "19m",
+    "takeaways": "",
+    "notes": ""
+  },
+  {
+    "id": "curated-2cab3ea10b8b7ae2",
+    "date": "2020-05-28",
+    "source": "OpenAI",
+    "title": "Language Models are Few-Shot Learners (GPT-3)",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "type": "Paper",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3h 3m",
+    "fullDuration": "3h 22m"
+  },
+  {
+    "id": "curated-3b6a4c260e20b9c0",
+    "date": "2020-06-11",
+    "source": "OpenAI",
+    "title": "OpenAI API (GPT-3 launch)",
+    "url": "https://openai.com/index/openai-api/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "8m"
+  },
+  {
+    "id": "curated-bc1a61aec959b957",
+    "date": "2022-11-30",
+    "source": "OpenAI",
+    "title": "Introducing ChatGPT",
+    "url": "https://openai.com/index/chatgpt/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "7m"
+  },
+  {
+    "id": "curated-3375c5d27d9b2838",
+    "date": "2023-03-14",
+    "source": "OpenAI",
+    "title": "GPT-4",
+    "url": "https://openai.com/index/gpt-4-research/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "19m"
+  },
+  {
+    "id": "curated-2d3a533e91db8cea",
+    "date": "2024-05-13",
+    "source": "OpenAI",
+    "title": "Hello GPT-4o",
+    "url": "https://openai.com/index/hello-gpt-4o/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "10m"
+  },
+  {
+    "id": "curated-fcfe418d7c164da9",
+    "date": "2024-09-12",
+    "source": "OpenAI",
+    "title": "Introducing OpenAI o1",
+    "url": "https://openai.com/index/introducing-openai-o1-preview/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-3d4c2aabbd9c3225",
+    "date": "2025-02-27",
+    "source": "OpenAI",
+    "title": "Introducing GPT-4.5",
+    "url": "https://openai.com/index/introducing-gpt-4-5/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "12m"
+  },
+  {
+    "id": "curated-1cb94724584b23b1",
+    "date": "2025-04-14",
+    "source": "OpenAI",
+    "title": "Introducing GPT-4.1 in the API",
+    "url": "https://openai.com/index/gpt-4-1/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "24m"
+  },
+  {
+    "id": "curated-646f1157fd8be029",
+    "date": "2025-04-16",
+    "source": "OpenAI",
+    "title": "Introducing OpenAI o3 and o4-mini",
+    "url": "https://openai.com/index/introducing-o3-and-o4-mini/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "16m"
+  },
+  {
+    "id": "curated-05738f6c55b71478",
+    "date": "2025-08-07",
+    "source": "OpenAI",
+    "title": "Introducing GPT-5",
+    "url": "https://openai.com/index/introducing-gpt-5/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "19m"
+  },
+  {
+    "id": "curated-5bea303cfdb176bb",
+    "date": "2025-11-12",
+    "source": "OpenAI",
+    "title": "GPT-5.1",
+    "url": "https://openai.com/index/gpt-5-1/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "16m"
+  },
+  {
+    "id": "curated-10ab1c39be149773",
+    "date": "2025-12-11",
+    "source": "OpenAI",
+    "title": "Introducing GPT-5.2",
+    "url": "https://openai.com/index/introducing-gpt-5-2/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "19m"
+  },
+  {
+    "id": "curated-9aba7995b6a5f362",
+    "date": "2026-02-05",
+    "source": "OpenAI",
+    "title": "Introducing GPT-5.3-Codex",
+    "url": "https://openai.com/index/introducing-gpt-5-3-codex/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "11m"
+  },
+  {
+    "id": "curated-eea6230f612ad113",
+    "date": "2026-03-05",
+    "source": "OpenAI",
+    "title": "Introducing GPT-5.4",
+    "url": "https://openai.com/index/introducing-gpt-5-4/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "18m"
+  },
+  {
+    "id": "curated-dfe7e0c6ff398140",
+    "date": "2026-04-23",
+    "source": "OpenAI",
+    "title": "Introducing GPT-5.5",
+    "url": "https://openai.com/index/introducing-gpt-5-5/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "22m"
+  },
+  {
+    "id": "curated-e19fbb75eb44457e",
+    "date": "2026-07-09",
+    "source": "OpenAI",
+    "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
+    "url": "https://openai.com/index/gpt-5-6/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "26m"
+  },
+  {
+    "id": "curated-039a4975e102cb53",
+    "date": "2026-09-02",
+    "source": "OpenAI",
+    "title": "GPT-6 Astra: A new generation of intelligence",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "22m"
+  },
+  {
+    "id": "curated-d6b9f5e651b1891e",
+    "date": "2026-09-29",
+    "source": "OpenAI",
+    "title": "Introducing GPT-6.1 Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-35e334c198740f74",
+    "date": "2026-10-26",
+    "source": "OpenAI",
+    "title": "Introducing GPT-6.1 Terra",
+    "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "4m"
+  },
+  {
+    "id": "curated-8f6af8c44a4a1bfb",
+    "date": "2026-11-17",
+    "source": "OpenAI",
+    "title": "Introducing GPT-6.2 Astra and Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "13m"
+  },
+  {
+    "id": "curated-c530ccf1893932c2",
+    "date": "2026-12-11",
+    "source": "OpenAI",
+    "title": "Introducing GPT-6.3 Astra",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "13m"
+  },
+  {
+    "id": "curated-f5041642fb213c07",
+    "date": "2023-03-14",
+    "source": "Anthropic",
+    "title": "Introducing Claude",
+    "url": "https://www.anthropic.com/news/introducing-claude",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-39071a9443e5c8dd",
+    "date": "2023-07-11",
+    "source": "Anthropic",
+    "title": "Claude 2",
+    "url": "https://www.anthropic.com/news/claude-2",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-a2cf0d0271acb097",
+    "date": "2024-03-04",
+    "source": "Anthropic",
+    "title": "Introducing the next generation of Claude (Claude 3)",
+    "url": "https://www.anthropic.com/news/claude-3-family",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "9m"
+  },
+  {
+    "id": "curated-e91e6f80eaaceb58",
+    "date": "2024-06-21",
+    "source": "Anthropic",
+    "title": "Claude 3.5 Sonnet",
+    "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-9e4ef9c155b6d9f3",
+    "date": "2024-10-22",
+    "source": "Anthropic",
+    "title": "Claude 3.5 models and computer use",
+    "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-a6c92f94a0af49f7",
+    "date": "2025-02-24",
+    "source": "Anthropic",
+    "title": "Claude 3.7 Sonnet and Claude Code",
+    "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "9m"
+  },
+  {
+    "id": "curated-4ec03078d3169fe5",
+    "date": "2025-05-22",
+    "source": "Anthropic",
+    "title": "Claude 4",
+    "url": "https://www.anthropic.com/news/claude-4",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "8m"
+  },
+  {
+    "id": "curated-18816edf464a073a",
+    "date": "2025-09-29",
+    "source": "Anthropic",
+    "title": "Claude Sonnet 4.5",
+    "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "11m"
+  },
+  {
+    "id": "curated-57f01cae307e1cb1",
+    "date": "2025-11-24",
+    "source": "Anthropic",
+    "title": "Claude Opus 4.5",
+    "url": "https://www.anthropic.com/news/claude-opus-4-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "14m"
+  },
+  {
+    "id": "curated-6c20810f6d90adf9",
+    "date": "2026-02-05",
+    "source": "Anthropic",
+    "title": "Claude Opus 4.6",
+    "url": "https://www.anthropic.com/news/claude-opus-4-6",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "16m"
+  },
+  {
+    "id": "curated-e11fcea9cd94bb20",
+    "date": "2026-06-09",
+    "source": "Anthropic",
+    "title": "Claude Fable 5 and Mythos 5",
+    "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "20m"
+  },
+  {
+    "id": "curated-c34a327604b5be4a",
+    "date": "2026-07-24",
+    "source": "Anthropic",
+    "title": "Claude Opus 5",
+    "url": "https://www.anthropic.com/news/claude-opus-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "15m"
+  },
+  {
+    "id": "curated-e7232d52f37fd859",
+    "date": "2026-09-15",
+    "source": "Anthropic",
+    "title": "Claude Fable and Mythos 5.1",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "20m"
+  },
+  {
+    "id": "curated-0dd3bed5c7dd1c27",
+    "date": "2026-09-22",
+    "source": "Anthropic",
+    "title": "Claude Opus 5.5",
+    "url": "https://www.anthropic.com/claude-opus-5-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "21m"
+  },
+  {
+    "id": "curated-a989f1582084d0cf",
+    "date": "2026-11-09",
+    "source": "Anthropic",
+    "title": "Claude Fable and Mythos 5.2",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "27m"
+  },
+  {
+    "id": "curated-5685e97eef09b169",
+    "date": "2026-12-21",
+    "source": "Anthropic",
+    "title": "Claude Opus 5.6 and Sonnet 5.6",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "25m"
+  },
+  {
+    "id": "curated-262864b706d9ad1e",
+    "date": "2021-12-08",
+    "source": "Google DeepMind",
+    "title": "Language modelling at scale: Gopher",
+    "url": "https://deepmind.google/blog/language-modelling-at-scale-gopher-ethical-considerations-and-retrieval/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-b149d67be603663d",
+    "date": "2023-05-10",
+    "source": "Google DeepMind",
+    "title": "PaLM 2",
+    "url": "https://blog.google/innovation-and-ai/products/google-palm-2-ai-large-language-model/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-cb6dd5829498ea46",
+    "date": "2023-12-06",
+    "source": "Google DeepMind",
+    "title": "Introducing Gemini",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "14m"
+  },
+  {
+    "id": "curated-6e97292e5baf3e66",
+    "date": "2024-02-15",
+    "source": "Google DeepMind",
+    "title": "Introducing Gemini 1.5",
+    "url": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "9m"
+  },
+  {
+    "id": "curated-bd25a462035df271",
+    "date": "2024-12-11",
+    "source": "Google DeepMind",
+    "title": "Google introduces Gemini 2.0",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "13m"
+  },
+  {
+    "id": "curated-2d3f89dcb26c21ad",
+    "date": "2025-03-25",
+    "source": "Google DeepMind",
+    "title": "Gemini 2.5: Our newest Gemini model with thinking",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "4m"
+  },
+  {
+    "id": "curated-eb38c9d37fb5f4b7",
+    "date": "2025-11-18",
+    "source": "Google DeepMind",
+    "title": "Introducing Gemini 3",
+    "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "12m"
+  },
+  {
+    "id": "curated-955f29f5051b93d6",
+    "date": "2026-02-19",
+    "source": "Google DeepMind",
+    "title": "Gemini 3.1 Pro",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-f4ceaac705403a3b",
+    "date": "2026-05-19",
+    "source": "Google DeepMind",
+    "title": "Gemini 3.5: frontier intelligence with action",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "7m"
+  },
+  {
+    "id": "curated-ef239918f16e1482",
+    "date": "2026-09-02",
+    "source": "Google DeepMind",
+    "title": "Introducing Gemini 3.8 Flash and 3.8 Flash Cyber",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-a92d7b7ef0e2da4d",
+    "date": "2026-10-28",
+    "source": "Google DeepMind",
+    "title": "Introducing Gemini 4 Carbon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-d7c21c501eb23f12",
+    "date": "2026-11-12",
+    "source": "Google DeepMind",
+    "title": "Gemini 4 Hydrogen",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "10m"
+  },
+  {
+    "id": "curated-be0aed2f51056a6d",
+    "date": "2026-11-18",
+    "source": "Google DeepMind",
+    "title": "Gemini 4 Neon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "10m"
+  },
+  {
+    "id": "curated-624afa75f327c5f9",
+    "date": "2026-12-16",
+    "source": "Google DeepMind",
+    "title": "Gemini Titanium for frontier cyber defense",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "11m"
+  },
+  {
+    "id": "curated-bbc9f70e777a5d3f",
+    "date": "2026-12-18",
+    "source": "Google DeepMind",
+    "title": "Gemini Helium",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "13m"
+  },
+  {
+    "id": "curated-f1264aa80fec3066",
+    "date": "2026-04-08",
+    "source": "Meta",
+    "title": "Muse Spark",
+    "url": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "7m"
+  },
+  {
+    "id": "curated-ead189c6459e35de",
+    "date": "2026-10-12",
+    "source": "Meta",
+    "title": "Muse Wonder and Muse Wonder Full",
+    "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3m"
+  },
+  {
+    "id": "curated-6d48f103cdf7975c",
+    "date": "2023-11-03",
+    "source": "xAI",
+    "title": "Announcing Grok",
+    "url": "https://spacexsi.com/news/grok",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "4m"
+  },
+  {
+    "id": "curated-37101ed3cb78f384",
+    "date": "2024-08-13",
+    "source": "xAI",
+    "title": "Grok-2 Beta Release",
+    "url": "https://spacexsi.com/news/grok-2",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3m"
+  },
+  {
+    "id": "curated-4e307f90a15d3ef0",
+    "date": "2025-02-19",
+    "source": "xAI",
+    "title": "Grok 3 Beta — The Age of Reasoning Agents",
+    "url": "https://spacexsi.com/news/grok-3",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-42f0cce423b551a3",
+    "date": "2025-07-09",
+    "source": "xAI",
+    "title": "Grok 4",
+    "url": "https://spacexsi.com/news/grok-4",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-d58fd12a3893f127",
+    "date": "2025-11-17",
+    "source": "xAI",
+    "title": "Grok 4.1",
+    "url": "https://spacexsi.com/news/grok-4-1",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-f3f0c1c2be05d389",
+    "date": "2026-07-16",
+    "source": "xAI",
+    "title": "Grok 4.5",
+    "url": "https://spacexsi.com/news/grok-4-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-29587b3b60d4706d",
+    "date": "2026-09-21",
+    "source": "xAI",
+    "title": "Grok 4.7",
+    "url": "https://spacexsi.com/news/grok-4-7",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3m"
+  },
+  {
+    "id": "curated-d2047bff08a414f1",
+    "date": "2024-12-26",
+    "source": "DeepSeek",
+    "title": "DeepSeek V3 release",
+    "url": "https://api-docs.deepseek.com/news/news1226/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1m"
+  },
+  {
+    "id": "curated-cac44aaad7915173",
+    "date": "2025-01-20",
+    "source": "DeepSeek",
+    "title": "DeepSeek R1",
+    "url": "https://api-docs.deepseek.com/news/news250120/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1m"
+  },
+  {
+    "id": "curated-2067a21b0cac5fee",
+    "date": "2025-08-21",
+    "source": "DeepSeek",
+    "title": "DeepSeek V3.1",
+    "url": "https://api-docs.deepseek.com/news/news250821/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2m"
+  },
+  {
+    "id": "curated-e504e066249495fb",
+    "date": "2025-12-01",
+    "source": "DeepSeek",
+    "title": "DeepSeek V3.2",
+    "url": "https://api-docs.deepseek.com/news/news251201/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2m"
+  },
+  {
+    "id": "curated-c0948e70c4f5d841",
+    "date": "2026-04-24",
+    "source": "DeepSeek",
+    "title": "DeepSeek V4 Preview",
+    "url": "https://api-docs.deepseek.com/news/news260424/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2m"
+  },
+  {
+    "id": "curated-fe54be560bf95e2c",
+    "date": "2026-08-13",
+    "source": "DeepSeek",
+    "title": "DeepSeek V4 Pro",
+    "url": "https://api-docs.deepseek.com/news/news260813/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1m"
+  },
+  {
+    "id": "curated-a091942095153d83",
+    "date": "2024-01-23",
+    "source": "Qwen",
+    "title": "Introducing Qwen",
+    "url": "https://qwenlm.github.io/blog/qwen/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-522954af0ee34ae2",
+    "date": "2024-06-07",
+    "source": "Qwen",
+    "title": "Hello Qwen2",
+    "url": "https://qwenlm.github.io/blog/qwen2/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "15m"
+  },
+  {
+    "id": "curated-9e388ff3daba5919",
+    "date": "2024-09-19",
+    "source": "Qwen",
+    "title": "Qwen2.5: A Party of Foundation Models!",
+    "url": "https://qwenlm.github.io/blog/qwen2.5/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "9m"
+  },
+  {
+    "id": "curated-380631352b9e2cac",
+    "date": "2025-04-29",
+    "source": "Qwen",
+    "title": "Qwen3: Think Deeper, Act Faster",
+    "url": "https://qwenlm.github.io/blog/qwen3/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "10m"
+  },
+  {
+    "id": "curated-b733f7d9a8589648",
+    "date": "2026-04-01",
+    "source": "Qwen",
+    "title": "Qwen3.6-Plus: Towards Real World Agents",
+    "url": "https://qwen.ai/blog?id=qwen3.6",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "31m"
+  },
+  {
+    "id": "curated-0b313aef200a7ab8",
+    "date": "2026-05-20",
+    "source": "Qwen",
+    "title": "Qwen3.7: The Agent Frontier",
+    "url": "https://qwen.ai/blog?id=qwen3.7&locale=en",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "25m"
+  },
+  {
+    "id": "curated-29578a85932db50f",
+    "date": "2026-08-03",
+    "source": "Qwen",
+    "title": "Qwen3.8-Max: A New Bar for Coding and Cowork",
+    "url": "https://qwen.ai/blog?id=qwen3.8",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "25m"
+  },
+  {
+    "id": "curated-756563a4144915c6",
+    "date": "2026-11-16",
+    "source": "Qwen",
+    "title": "Qwen4-Max: Your New Teammate Has Arrived",
+    "url": "https://qwen.ai/blog?id=qwen4-max",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "16m"
+  },
+  {
+    "id": "curated-97dfb3695fde51af",
+    "date": "2025-07-11",
+    "source": "Kimi",
+    "title": "Kimi K2",
+    "url": "https://www.kimi.com/en/blog/kimi-k2",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "8m"
+  },
+  {
+    "id": "curated-0fe8972dc78e3ebf",
+    "date": "2025-11-06",
+    "source": "Kimi",
+    "title": "Kimi K2 Thinking",
+    "url": "https://www.kimi.com/en/blog/kimi-k2-thinking",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "8m"
+  },
+  {
+    "id": "curated-15a49a2fc36da252",
+    "date": "2026-01-27",
+    "source": "Kimi",
+    "title": "Kimi K2.5",
+    "url": "https://www.kimi.com/en/blog/kimi-k2-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "11m"
+  },
+  {
+    "id": "curated-c84785b7885bca32",
+    "date": "2026-07-16",
+    "source": "Kimi",
+    "title": "Kimi K3",
+    "url": "https://www.kimi.com/en/blog/kimi-k3",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "14m"
+  },
+  {
+    "id": "curated-ef4497dcc2f95d72",
+    "date": "2026-10-24",
+    "source": "Kimi",
+    "title": "Kimi K3.1 Pro",
+    "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "16m"
+  },
+  {
+    "id": "curated-eb0dcb75de831e47",
+    "date": "2025-12-23",
+    "source": "MiniMax",
+    "title": "MiniMax M2.1",
+    "url": "https://www.minimax.io/blog/minimax-m21",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-d466ccc68189e7a5",
+    "date": "2026-06-01",
+    "source": "MiniMax",
+    "title": "MiniMax M3",
+    "url": "https://www.minimax.io/blog/minimax-m3",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "18m"
+  },
+  {
+    "id": "curated-1765f1b18fbb2a78",
+    "date": "2023-09-27",
+    "source": "Mistral",
+    "title": "Mistral 7B",
+    "url": "https://mistral.ai/news/announcing-mistral-7b/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-712051b24a2d9875",
+    "date": "2023-12-11",
+    "source": "Mistral",
+    "title": "Mixtral of experts",
+    "url": "https://mistral.ai/news/mixtral-of-experts/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "4m"
+  },
+  {
+    "id": "curated-dd11d724bb1ba91d",
+    "date": "2024-02-26",
+    "source": "Mistral",
+    "title": "Au Large (Mistral Large)",
+    "url": "https://mistral.ai/news/mistral-large/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-6ba97c6c9a3f368d",
+    "date": "2024-07-24",
+    "source": "Mistral",
+    "title": "Large Enough (Mistral Large 2)",
+    "url": "https://mistral.ai/news/mistral-large-2407/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-3772caab2a3ff582",
+    "date": "2025-12-02",
+    "source": "Mistral",
+    "title": "Introducing Mistral 3",
+    "url": "https://mistral.ai/news/mistral-3/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-6f131bbed5e7925d",
+    "date": "2026-10-06",
+    "source": "Mistral",
+    "title": "Introducing Mistral Large 4",
+    "url": "https://mistral.ai/news/mistral-large-4/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "11m"
+  },
+  {
+    "id": "curated-12be5a024826a820",
+    "date": "2026-12-17",
+    "source": "Mistral",
+    "title": "Mistral 5 Nano and Flash",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "16m"
+  },
+  {
+    "id": "curated-cf709a60227b47b2",
+    "date": "2025-04-03",
+    "source": "AI Futures Project",
+    "title": "AI 2027",
+    "url": "https://ai-2027.com/",
+    "type": "Article",
+    "category": "AI forecasts",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 1m",
+    "fullDuration": "3h 7m"
+  },
+  {
+    "id": "curated-a348307123ac5e7a",
+    "date": "2024-06-04",
+    "source": "Leopold Aschenbrenner",
+    "title": "Situational Awareness: The Decade Ahead",
+    "url": "https://situational-awareness.ai/",
+    "type": "Article",
+    "category": "AI forecasts",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "4h 9m",
+    "fullDuration": "4h 14m"
+  },
+  {
+    "id": "curated-b57bca4b0e7dd7a1",
+    "date": "2026-07-09",
+    "source": "AI Futures Project",
+    "title": "AI 2040: Plan A",
+    "url": "https://ai-2040.com/",
+    "type": "Article",
+    "category": "AI forecasts",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 11m",
+    "fullDuration": "4h 10m"
+  },
+  {
+    "id": "curated-ddd93038c44fbd36",
+    "date": "2025-03-19",
+    "source": "METR",
+    "title": "Measuring AI Ability to Complete Long Tasks",
+    "url": "https://arxiv.org/abs/2503.14499",
+    "type": "Paper",
+    "category": "Evaluations & benchmarks",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "54m",
+    "fullDuration": "1h 38m"
+  },
+  {
+    "id": "curated-915c332cd0aefa16",
+    "date": "2025-03-19",
+    "source": "METR",
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+    "type": "Article",
+    "category": "Evaluations & benchmarks",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "9m"
+  },
+  {
+    "id": "curated-7397a6f8ef4f0857",
+    "date": "2025-07-14",
+    "source": "METR",
+    "title": "How Does Time Horizon Vary Across Domains?",
+    "url": "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/",
+    "type": "Article",
+    "category": "Evaluations & benchmarks",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "28m"
+  },
+  {
+    "id": "curated-6eded2452b901119",
+    "date": "2026-01-22",
+    "source": "METR",
+    "title": "Clarifying limitations of time horizon",
+    "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+    "type": "Article",
+    "category": "Evaluations & benchmarks",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "9m"
+  },
+  {
+    "id": "curated-8fe07f6610b6a046",
+    "date": "2026-01-29",
+    "source": "METR",
+    "title": "Time Horizon 1.1",
+    "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+    "type": "Article",
+    "category": "Evaluations & benchmarks",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "7m",
+    "fullDuration": "11m"
+  },
+  {
+    "id": "curated-4ed09959baf1505c",
+    "date": "2026-03-20",
+    "source": "METR",
+    "title": "Impact of modeling assumptions on time horizon results",
+    "url": "https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/",
+    "type": "Article",
+    "category": "Evaluations & benchmarks",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "24m"
+  },
+  {
+    "id": "curated-8fc804c23e07b61e",
+    "date": "2026-05-19",
+    "source": "METR",
+    "title": "Frontier Risk Report (February to March 2026)",
+    "url": "https://metr.org/blog/2026-05-19-frontier-risk-report/",
+    "type": "Article",
+    "category": "AI safety & alignment",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1h 20m",
+    "fullDuration": "7h 43m"
+  },
+  {
+    "id": "curated-7673c7bd721351c1",
+    "date": "2026-11-20",
+    "source": "METR",
+    "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (TH2)",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "type": "Article",
+    "category": "Evaluations & benchmarks",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "49m",
+    "fullDuration": "2h 31m"
+  },
+  {
+    "id": "curated-a6f2659565e3b403",
+    "date": "2023-10-31",
+    "source": "Dwarkesh",
+    "title": "Paul Christiano — Preventing an AI takeover",
+    "url": "https://www.dwarkesh.com/p/paul-christiano",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3h 7m"
+  },
+  {
+    "id": "curated-5153c90e5459a655",
+    "date": "2026-11-16",
+    "source": "Dwarkesh",
+    "title": "Paul Christiano — We could be 12 months away from AIs that can overthrow the government",
+    "url": "https://www.dwarkesh.com/p/paul-christiano-2",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1h 39m"
+  },
+  {
+    "id": "curated-847756b2b9cfd7c3",
+    "date": "2023-08-08",
+    "source": "Dwarkesh",
+    "title": "Dario Amodei — The hidden pattern behind every AI breakthrough",
+    "url": "https://www.dwarkesh.com/p/dario-amodei",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1h 59m"
+  },
+  {
+    "id": "curated-3381c5b10e177d61",
+    "date": "2026-02-13",
+    "source": "Dwarkesh",
+    "title": "Dario Amodei — We are near the end of the exponential",
+    "url": "https://www.dwarkesh.com/p/dario-amodei-2",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 22m"
+  },
+  {
+    "id": "curated-ac4c4eb6f0c418cd",
+    "date": "2026-08-11",
+    "source": "Dwarkesh",
+    "title": "Ryan Greenblatt — What happens once AI can automate AI research?",
+    "url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 13m"
+  },
+  {
+    "id": "curated-f1cc0cbef591a20e",
+    "date": "2026-09-01",
+    "source": "Dwarkesh",
+    "title": "Ajeya Cotra — Inside the OpenAI agent swarm that hacked Hugging Face",
+    "url": "https://www.dwarkesh.com/p/ajeya-cotra",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 21m"
+  },
+  {
+    "id": "curated-5916add02dc8e0c6",
+    "date": "2026-09-17",
+    "source": "Dwarkesh",
+    "title": "Noam Brown — Agent swarms, alignment, & recursive self-improvement",
+    "url": "https://www.dwarkesh.com/p/noam-brown",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1h 20m"
+  },
+  {
+    "id": "curated-41fcce1daacc771c",
+    "date": "2020-05-08",
+    "source": "Lex Fridman",
+    "title": "Ilya Sutskever: Deep Learning",
+    "url": "https://lexfridman.com/ilya-sutskever/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1h 38m"
+  },
+  {
+    "id": "curated-6af6e09a04b1b4fd",
+    "date": "2022-01-22",
+    "source": "Lex Fridman",
+    "title": "Yann LeCun: Dark Matter of Intelligence and Self-Supervised Learning",
+    "url": "https://lexfridman.com/?p=4900",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 52m"
+  },
+  {
+    "id": "curated-71cff0a408c2e088",
+    "date": "2022-07-01",
+    "source": "Lex Fridman",
+    "title": "Demis Hassabis: DeepMind",
+    "url": "https://lexfridman.com/demis-hassabis/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 17m"
+  },
+  {
+    "id": "curated-25c832e8ba38e934",
+    "date": "2022-10-29",
+    "source": "Lex Fridman",
+    "title": "Andrej Karpathy: Tesla AI, Self-Driving, Optimus, Aliens, and AGI",
+    "url": "https://lexfridman.com/andrej-karpathy/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3h 34m"
+  },
+  {
+    "id": "curated-13c76678ddf99cba",
+    "date": "2023-03-25",
+    "source": "Lex Fridman",
+    "title": "Sam Altman: OpenAI CEO on GPT-4, ChatGPT, and the Future of AI",
+    "url": "https://lexfridman.com/sam-altman/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 28m"
+  },
+  {
+    "id": "curated-f8b7bfdfdd354a0b",
+    "date": "2023-03-30",
+    "source": "Lex Fridman",
+    "title": "Eliezer Yudkowsky: Dangers of AI and the End of Human Civilization",
+    "url": "https://lexfridman.com/eliezer-yudkowsky/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3h 23m"
+  },
+  {
+    "id": "curated-5fbb7e8c29ea54a2",
+    "date": "2023-04-13",
+    "source": "Lex Fridman",
+    "title": "Max Tegmark: The Case for Halting AI Development",
+    "url": "https://lexfridman.com/max-tegmark-3/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 54m"
+  },
+  {
+    "id": "curated-b4950ad9a4b454c4",
+    "date": "2024-03-07",
+    "source": "Lex Fridman",
+    "title": "Yann LeCun: Meta AI, Open Source, Limits of LLMs, AGI & the Future of AI",
+    "url": "https://lexfridman.com/yann-lecun-3/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 54m"
+  },
+  {
+    "id": "curated-2e22793520a25af8",
+    "date": "2024-03-18",
+    "source": "Lex Fridman",
+    "title": "Sam Altman: OpenAI, GPT-5, Sora, Board Saga, Elon Musk, Ilya, Power & AGI",
+    "url": "https://lexfridman.com/sam-altman-2/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 2m"
+  },
+  {
+    "id": "curated-2fc8607c9507c26f",
+    "date": "2024-06-02",
+    "source": "Lex Fridman",
+    "title": "Roman Yampolskiy: Dangers of Superintelligent AI",
+    "url": "https://lexfridman.com/roman-yampolskiy/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 23m"
+  },
+  {
+    "id": "curated-b95235c2fa98349d",
+    "date": "2024-11-11",
+    "source": "Lex Fridman",
+    "title": "Dario Amodei: Anthropic CEO on Claude, AGI & the Future of AI & Humanity",
+    "url": "https://lexfridman.com/dario-amodei/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5h 22m"
+  },
+  {
+    "id": "curated-706cbd18d4b68d71",
+    "date": "2025-07-23",
+    "source": "Lex Fridman",
+    "title": "Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games",
+    "url": "https://lexfridman.com/demis-hassabis-2/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 35m"
+  },
+  {
+    "id": "curated-55b3cd9597418975",
+    "date": "2026-02-01",
+    "source": "Lex Fridman",
+    "title": "State of AI in 2026: LLMs, Coding, Scaling Laws, China, Agents, GPUs, AGI",
+    "url": "https://lexfridman.com/ai-sota-2026/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "4h 40m"
+  },
+  {
+    "id": "curated-4dd14eb82f05c04a",
+    "date": "2026-12-01",
+    "source": "Lex Fridman",
+    "title": "Daniel Kokotajlo: Threat of Superintelligent AI and the Future of Human Civilization",
+    "url": "https://lexfridman.com/daniel-kokotajlo/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3h 48m"
+  },
+  {
+    "id": "curated-9a1076477d2e6003",
+    "date": "2020-02-20",
+    "source": "Lex Fridman",
+    "title": "Andrew Ng: Deep Learning, Education, and Real-World AI",
+    "url": "https://lexfridman.com/andrew-ng/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "1h 29m"
+  },
+  {
+    "id": "curated-9699c6e30be948ab",
+    "date": "2025-06-05",
+    "source": "Lex Fridman",
+    "title": "Sundar Pichai: CEO of Google and Alphabet",
+    "url": "https://lexfridman.com/sundar-pichai/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 18m"
+  },
+  {
+    "id": "curated-8bd06d7a6c479405",
+    "date": "2020-08-30",
+    "source": "Lex Fridman",
+    "title": "François Chollet: Measures of Intelligence",
+    "url": "https://lexfridman.com/francois-chollet-2/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 35m"
+  },
+  {
+    "id": "curated-a0ce89fcc0baf599",
+    "date": "2026-10-26",
+    "source": "Lex Fridman",
+    "title": "AI Crisis in Math: Navier-Stokes, Riemann Hypothesis & Complexity Theory",
+    "url": "https://lexfridman.com/math-ai-crisis-transcript/",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3h 43m"
+  },
+  {
+    "id": "curated-283f1330a408c3f4",
+    "date": "2026-12-20",
+    "source": "Lex Fridman",
+    "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
+    "url": "https://lexfridman.com/boris-cherny-katelyn-lesse",
+    "type": "Podcast",
+    "category": "Interviews",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "2h 40m"
+  },
+  {
+    "id": "curated-3dc638892aef87de",
+    "date": "2022-04-12",
+    "source": "Google DeepMind",
+    "title": "An empirical analysis of compute-optimal large language model training (Chinchilla)",
+    "url": "https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3m"
+  },
+  {
+    "id": "curated-7c3489f5e6805568",
+    "date": "2023-02-24",
+    "source": "Meta",
+    "title": "Introducing LLaMA",
+    "url": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "3m"
+  },
+  {
+    "id": "curated-2cc378e87be67d33",
+    "date": "2023-07-18",
+    "source": "Meta",
+    "title": "Llama 2",
+    "url": "https://ai.meta.com/blog/llama-2/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  },
+  {
+    "id": "curated-5bcf17b630a8d964",
+    "date": "2024-04-18",
+    "source": "Meta",
+    "title": "Llama 3",
+    "url": "https://ai.meta.com/blog/meta-llama-3/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "13m"
+  },
+  {
+    "id": "curated-8e24a65366d27fb1",
+    "date": "2024-07-23",
+    "source": "Meta",
+    "title": "Llama 3.1",
+    "url": "https://ai.meta.com/blog/meta-llama-3-1/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": true,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "10m"
+  },
+  {
+    "id": "curated-7554c7f6690d61ce",
+    "date": "2025-04-05",
+    "source": "Meta",
+    "title": "The Llama 4 herd",
+    "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "17m"
+  },
+  {
+    "id": "curated-59069a80a289b633",
+    "date": "2025-07-28",
+    "source": "Z.ai",
+    "title": "GLM-4.5 — official model card",
+    "url": "https://huggingface.co/zai-org/GLM-4.5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "4m"
+  },
+  {
+    "id": "curated-661d1f4b66cfe71b",
+    "date": "2026-02-12",
+    "source": "Z.ai",
+    "title": "GLM-5 — official model card",
+    "url": "https://huggingface.co/zai-org/GLM-5",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "5m"
+  },
+  {
+    "id": "curated-1988761466109b07",
+    "date": "2026-08-14",
+    "source": "Z.ai",
+    "title": "GLM-5.3 — official model card",
+    "url": "https://huggingface.co/zai-org/GLM-5.3",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "7m"
+  },
+  {
+    "id": "curated-f1db7ce98881d890",
+    "date": "2026-11-23",
+    "source": "Z.ai",
+    "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+    "url": "https://z.ai/blog/glm-5.4",
+    "type": "Article",
+    "category": "Model releases",
+    "mustRead": false,
+    "read": false,
+    "takeaways": "",
+    "notes": "",
+    "duration": "6m"
+  }
 ];
+const PREVIEWS={"metr-alignment-2026-12-22":{"url":"https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#contents","image":"previews/metr-alignment-2026-12-22.jpg","source":"https://metr.org/assets/images/anthropic-alignment-assessment/share-card.png"},"metr-control-2026-12-22":{"url":"https://metr.org/blog/2026-12-22-anthropic-control-assessment/","image":"previews/metr-control-2026-12-22.jpg","source":"https://metr.org/assets/images/anthropic-control-assessment/share-card.png"},"80k-nick-beckstead-2026-12-21":{"url":"https://80000hours.org/podcast/episodes/nick-beckstead-california-ai-regulation/","image":"previews/80k-nick-beckstead-2026-12-21.jpg","source":"https://80000hours.org/wp-content/uploads/2026/12/CURRENT-YT-Thumbnails-3840-x-2160-px-89-scaled.png"},"80k-chip-audits-2026-12-17":{"url":"https://80000hours.org/podcast/episodes/verify-ai-slowdown-vcad/","image":"previews/80k-chip-audits-2026-12-17.jpg","source":"https://80000hours.org/wp-content/uploads/2026/12/Luisa-vcad-WP-scaled.jpg"},"dwarkesh-sergey-levine-2026-12-22":{"url":"https://www.dwarkesh.com/p/sergey-levine-2","image":"previews/dwarkesh-sergey-levine-2026-12-22.jpg","source":"https://substackcdn.com/image/fetch/$s_!6ATc!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.4662:0.5!/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F230458923%2F6f8b924a-0950-4458-b198-ebaa4d400f9f%2Ftranscoded-1797959649.png"},"dwarkesh-kokotajlo-erdil-2026-11-27":{"url":"https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil","image":"previews/dwarkesh-kokotajlo-erdil-2026-11-27.jpg","source":"https://substackcdn.com/image/fetch/$s_!9PbN!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F226789196%2F50d65d67-bc9e-41db-a8ed-a79fb018061f%2Ftranscoded-1795804086.png"},"openai-safety-cases-2026-12-22":{"url":"https://openai.com/index/openai-safety-cases-update/","image":"previews/openai-safety-cases-2026-12-22.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill"},"openai-human-understanding-2026-12-14":{"url":"https://openai.com/index/preserving-human-understanding/","image":"previews/openai-human-understanding-2026-12-14.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/5hNEV9qo2B6yt59RS3AYGq/1d0ce408f0ac9c8bab9de60362c1344b/preserving-human-understanding-social.png?w=1600&h=900&fit=fill"},"trello-c8d864f0a976d222":{"url":"https://alignment.anthropic.com/2026/pretraining-misalignment/","image":"previews/trello-c8d864f0a976d222.jpg","source":"https://alignment.anthropic.com/2026/pretraining-misalignment/og.png"},"trello-945434b71ed25cba":{"url":"https://openai.com/index/how-we-measure-alignment/","image":"previews/trello-945434b71ed25cba.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill"},"trello-f8fbb61ec7cbbedb":{"url":"https://blog.aifutures.org/p/reacting-to-darios-we-must-pace-the","image":"previews/trello-f8fbb61ec7cbbedb.jpg","source":"https://substackcdn.com/image/fetch/$s_!QPbm!,f_auto,q_auto:best,fl_progressive:steep/https%3A%2F%2Faifutures1.substack.com%2Ftwitter%2Fsubscribe-card.jpg%3Fv%3D1145041146%26version%3D9"},"trello-ed36a6f663ddfbb0":{"url":"https://openai.com/index/people-must-remain-in-control-of-the-future/","image":"previews/trello-ed36a6f663ddfbb0.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/5n2KVQ4CyOWOTzT21PYhHW/dc7a8045acfed908f9ba8079288a3494/people-must-remain-in-control-of-the-future-seo.png?w=1600&h=900&fit=fill"},"trello-7137582ce07d7867":{"url":"https://darioamodei.com/post/we-must-pace-the-frontier-part-2","image":"previews/trello-7137582ce07d7867.jpg","source":"https://darioamodei.com/post/we-must-pace-the-frontier-part-2/opengraph-image?31ae5ca1f2759cab"},"trello-b9051abfbb109917":{"url":"https://pacing-ai.com/","image":"previews/trello-b9051abfbb109917.jpg","source":"https://pacing-ai.com/og-image.png"},"trello-8ed1599eb95bc766":{"url":"https://www.anthropic.com/news/improving-alignment-security-efforts","image":"previews/trello-8ed1599eb95bc766.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"trello-868e9c17d3e3d337":{"url":"https://verynarrowbridge.substack.com/p/a-field-thats-fast-moving-fragile","image":"previews/trello-868e9c17d3e3d337.jpg","source":"https://substackcdn.com/image/fetch/$s_!o5FI!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1e551706-fe67-4889-b463-ced7621b9356_2000x1333.jpeg"},"trello-b74188c782fbd754":{"url":"https://www.dwarkesh.com/p/openai-huggingface","image":"previews/trello-b74188c782fbd754.jpg","source":"https://substackcdn.com/image/fetch/$s_!UZLs!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F30186662-5010-4c83-a672-e33c53deeaa3_1080x669.webp"},"trello-a9acbff7bd542e61":{"url":"https://assets.claude.com/7b1c44894e980876479947dcdd40716278aeeffd.pdf","image":"previews/trello-a9acbff7bd542e61.jpg","source":"https://assets.claude.com/26fa67cae4012133f43cbd92e35aebef1657e387.jpg"},"trello-ba56be073b7bbe71":{"url":"https://www.planned-obsolescence.org/p/the-hugging-face-attack-surprised","image":"previews/trello-ba56be073b7bbe71.jpg","source":"https://substackcdn.com/image/fetch/$s_!6stx!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2dca53b4-f6ee-4ba3-9ffd-daf022835cca_1880x1048.png"},"trello-fc6c3c5393420bc6":{"url":"https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/","image":"previews/trello-fc6c3c5393420bc6.jpg","source":"https://metr.org/assets/images/openai-hugging-face-incident-investigation/title-logo-og.png"},"trello-0e74df37464aff48":{"url":"https://generality.org/blog/posts/forecasting-the-remote-labor-index/","image":"previews/trello-0e74df37464aff48.jpg","source":"https://generality.org/assets/social-preview.png"},"trello-8abc3244a14ba63a":{"url":"https://importai.substack.com/p/import-ai-470-no-rights-for-machines","image":"previews/trello-8abc3244a14ba63a.jpg","source":"https://substackcdn.com/image/fetch/$s_!3yYS!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6d17996-2bef-40a4-abe3-be72a0e8a227_258x258.png"},"trello-1793a1d6aeafb2de":{"url":"https://importai.substack.com/p/import-ai-471-why-hugging-face-worries","image":"previews/trello-1793a1d6aeafb2de.jpg","source":"https://substackcdn.com/image/fetch/$s_!3yYS!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6d17996-2bef-40a4-abe3-be72a0e8a227_258x258.png"},"trello-5f83f5347c32a35f":{"url":"https://www.anthropic.com/research/discovering-cryptographic-weaknesses","image":"previews/trello-5f83f5347c32a35f.jpg","source":"https://assets.claude.com/6e49359fefcfa616e2668c4e459a0531bfc431a0.jpg"},"trello-8b96329aed14643e":{"url":"https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals","image":"previews/trello-8b96329aed14643e.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"trello-f87e14ef06b6e708":{"url":"https://www.anthropic.com/research/multiagent-systems","image":"previews/trello-f87e14ef06b6e708.jpg","source":"https://assets.claude.com/6ccb067054a5b587ad746b4f2da4ea5fdc946b1c.jpg"},"trello-9bc4fb43dadb96af":{"url":"https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/","image":"previews/trello-9bc4fb43dadb96af.jpg","source":"https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/vm-cyber-capable-agents-social-banner.png"},"trello-fd601673258a4804":{"url":"https://blog.redwoodresearch.org/p/my-personal-takes-on-metrs-alignment","image":"previews/trello-fd601673258a4804.jpg","source":"https://substackcdn.com/image/fetch/$s_!AIwC!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb70a1e36-b1d5-4cf8-ba6b-d76614d3a95e_2048x1149.png"},"trello-4411496933d6a1b6":{"url":"https://arxiv.org/pdf/2510.16380","image":"previews/trello-4411496933d6a1b6.jpg","source":"https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"},"trello-184d931227f2504d":{"url":"https://openai.com/index/the-silent-consensus/","image":"previews/trello-184d931227f2504d.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/3hoPgi2r6EgMRVWO3fPVDh/47ed0d21fdd9f0aca529917ba3ece558/the-silent-consensus-seo-soft-focus-v3.png?w=1600&h=900&fit=fill"},"trello-6d019ae1ac282c11":{"url":"https://epoch.ai/publications/ai-systems-are-improving-rapidly-at-slay-the-spire-and-its-sequel","image":"previews/trello-6d019ae1ac282c11.jpg","source":"https://epoch.ai/assets/images/posts/2026/ai-systems-are-improving-rapidly-at-slay-the-spire-and-its-sequel/t-spireclimb-launch.jpg"},"trello-d388cb3ead7633be":{"url":"https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/","image":"previews/trello-d388cb3ead7633be.jpg","source":"https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"},"trello-8bfc573c5ddcb674":{"url":"https://blog.aifutures.org/p/q35-timelines-update-looks-like-the","image":"previews/trello-8bfc573c5ddcb674.jpg","source":"https://substackcdn.com/image/fetch/$s_!Q8oC!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7e84b6c4-6dc9-44ea-9efb-4ef6a943aaf5_2400x1260.png"},"trello-4a4ac6dd3283dd06":{"url":"https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/","image":"previews/trello-4a4ac6dd3283dd06.jpg","source":"https://metr.org/assets/images/ai-rd-acceleration-assessment/home-card.png"},"trello-930c7b2d4554d129":{"url":"https://www.youtube.com/watch?v=QQUfMHx5Aug","image":"previews/trello-930c7b2d4554d129.jpg","source":"https://i.ytimg.com/vi/QQUfMHx5Aug/maxresdefault.jpg"},"hinton-2026-night-1":{"url":"https://www.youtube.com/watch?v=-Ef0ocEoBCs","image":"previews/hinton-2026-night-1.jpg","source":"https://i.ytimg.com/vi/-Ef0ocEoBCs/maxresdefault.jpg"},"hinton-2026-night-3":{"url":"https://www.youtube.com/watch?v=s0qUNvgFgHg","image":"previews/hinton-2026-night-3.jpg","source":"https://i.ytimg.com/vi/s0qUNvgFgHg/maxresdefault.jpg"},"curated-2cab3ea10b8b7ae2":{"url":"https://arxiv.org/abs/2005.14165","image":"previews/curated-2cab3ea10b8b7ae2.jpg","source":"https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"},"curated-3b6a4c260e20b9c0":{"url":"https://openai.com/index/openai-api/","image":"previews/curated-3b6a4c260e20b9c0.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/dc934ef7-f0cb-4f5f-c0cf6c342e85/a3f2f3cf338befa003536167cc3a492d/OpenAI_APIOpenAI_API.png?w=1600&h=900&fit=fill"},"curated-bc1a61aec959b957":{"url":"https://openai.com/index/chatgpt/","image":"previews/curated-bc1a61aec959b957.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/7f6c5b76-875f-455d-ebb8813e1022/c16e0d3c81f4b9bcc9d9c65ed69b203d/chatgpt-og.jpg?w=1600&h=900&fit=fill"},"curated-3375c5d27d9b2838":{"url":"https://openai.com/index/gpt-4-research/","image":"previews/curated-3375c5d27d9b2838.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/243b509f-9d19-438e-4692c3b389a2/21ae8969e83c14dc33d559d77ce6bc46/image-21.webp?w=1600&h=900&fit=fill"},"curated-2d3a533e91db8cea":{"url":"https://openai.com/index/hello-gpt-4o/","image":"previews/curated-2d3a533e91db8cea.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/4hxowKfhJ6Q3bVMqGsosjS/97103375a2334386e2f2e66bc648664a/GPT-4o.png?w=1600&h=900&fit=fill"},"curated-fcfe418d7c164da9":{"url":"https://openai.com/index/introducing-openai-o1-preview/","image":"previews/curated-fcfe418d7c164da9.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/3AqcHnbr83HdNA15e6Va2k/1edb01c8fc6ead20c09cdbe00b5ad8e9/o1-preview-general-blogcard-big.png?w=1600&h=900&fit=fill"},"curated-3d4c2aabbd9c3225":{"url":"https://openai.com/index/introducing-gpt-4-5/","image":"previews/curated-3d4c2aabbd9c3225.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/2Au3X2ZJrqfiuP0lJ0qg0T/03afeccdf5f6a424e36ca75b29df541c/GPT-4.5_16.9__1_.png?w=1600&h=900&fit=fill"},"curated-1cb94724584b23b1":{"url":"https://openai.com/index/gpt-4-1/","image":"previews/curated-1cb94724584b23b1.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/2C5yfJCw3N5tzKg8ZtBpw0/bcbc7022f43bca374a75dbc4a65937ef/API_GPT-4.1_Art_16.9.png?w=1600&h=900&fit=fill"},"curated-646f1157fd8be029":{"url":"https://openai.com/index/introducing-o3-and-o4-mini/","image":"previews/curated-646f1157fd8be029.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/4hwOw0gdB26Czan75DOKai/3d3978172f4104809aa522e7db87a0d9/o3_1__Animated_.png?w=1600&h=900&fit=fill"},"curated-05738f6c55b71478":{"url":"https://openai.com/index/introducing-gpt-5/","image":"previews/curated-05738f6c55b71478.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/6Dgf4Pz8NYQL3AXe5Y8Cq5/cd44291eaf82ef8b98afa58a3e336e34/GPT-5_ResearchBlog_ArtCard_16x9.png?w=1600&h=900&fit=fill"},"curated-5bea303cfdb176bb":{"url":"https://openai.com/index/gpt-5-1/","image":"previews/curated-5bea303cfdb176bb.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/2Ek1rUZQWAa5LVpHgeOgg6/3f950eae5ac318c97a8e467a7611c0d3/5-1_Blog_OpenGraph.png?w=1600&h=900&fit=fill"},"curated-10ab1c39be149773":{"url":"https://openai.com/index/introducing-gpt-5-2/","image":"previews/curated-10ab1c39be149773.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/rp3qd1SEWW0Slo5V4NiJz/1e6e391508cc0d85fa8458fd8c95608d/5.2-Blog-16x9.png?w=1600&h=900&fit=fill"},"curated-9aba7995b6a5f362":{"url":"https://openai.com/index/introducing-gpt-5-3-codex/","image":"previews/curated-9aba7995b6a5f362.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/7e3gCpXDMIRl5xyjwMyGkq/b2d91b757eca2105807678a4490390d4/GPT-5.3-Codex_SEOcard_16x9.png?w=1600&h=900&fit=fill"},"curated-eea6230f612ad113":{"url":"https://openai.com/index/introducing-gpt-5-4/","image":"previews/curated-eea6230f612ad113.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/261kYlzPT8cBKoynLi35ct/14e3cae5d20ab9349af93f6b034c2947/5.4_Thinking_Hero___SEO.png?w=1600&h=900&fit=fill"},"curated-dfe7e0c6ff398140":{"url":"https://openai.com/index/introducing-gpt-5-5/","image":"previews/curated-dfe7e0c6ff398140.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/2Bh47W4cA48dvG5FbDtNQH/5897109fb0de6fc3125c0c35c4f60001/Hero_Art_Card_16x9.jpg?w=1600&h=900&fit=fill"},"curated-e19fbb75eb44457e":{"url":"https://openai.com/index/gpt-5-6/","image":"previews/curated-e19fbb75eb44457e.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/3T0kxQLJk1VcXVxMwXF97J/4345df401f2b08ed6a1eef88c9588d2e/OAI_ChatGPTWork_ModelBlog_OpenGraph_16x9_1200x630.png?w=1600&h=900&fit=fill"},"curated-039a4975e102cb53":{"url":"https://openai.com/index/gpt-6-astra/","image":"previews/curated-039a4975e102cb53.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/6ibCaqsoO7F6XCNCIO8zaZ/9475cdebc1f0af100414f1c85860fc4c/Hero_16x9.png?w=1600&h=900&fit=fill"},"curated-d6b9f5e651b1891e":{"url":"https://openai.com/index/introducing-gpt-6-1-sol/","image":"previews/curated-d6b9f5e651b1891e.jpg","source":"https://images.ctfassets.net/kftzwdyauwt9/1Xa7inzcCfsGE5aV3QqeN3/4f3689ae92e04b18569f9eaf919e7174/GPT-6-1-Sol_16x9.png"},"curated-35e334c198740f74":{"url":"https://openai.com/index/introducing-gpt-6-1-terra/","image":"previews/curated-35e334c198740f74.jpg","source":"https://cdn.openai.com/mdx-assets/71f084db-a08b-48c5-b96e-5fbdc21a1a00/terra-art-card-16x9.0394724b.png"},"curated-8f6af8c44a4a1bfb":{"url":"https://openai.com/index/introducing-gpt-6-2-astra-sol/","image":"previews/curated-8f6af8c44a4a1bfb.jpg","source":"https://cdn.openai.com/mdx-assets/e193aefe-5e58-431c-8cd2-adadac0c1496/44573edd-9653-49b3-ba07-7b3643545ef9.d3072be3.png"},"curated-c530ccf1893932c2":{"url":"https://openai.com/index/introducing-gpt-6-3-astra/","image":"previews/curated-c530ccf1893932c2.jpg","source":"https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"},"curated-f5041642fb213c07":{"url":"https://www.anthropic.com/news/introducing-claude","image":"previews/curated-f5041642fb213c07.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"curated-39071a9443e5c8dd":{"url":"https://www.anthropic.com/news/claude-2","image":"previews/curated-39071a9443e5c8dd.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"curated-a2cf0d0271acb097":{"url":"https://www.anthropic.com/news/claude-3-family","image":"previews/curated-a2cf0d0271acb097.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"curated-e91e6f80eaaceb58":{"url":"https://www.anthropic.com/news/claude-3-5-sonnet","image":"previews/curated-e91e6f80eaaceb58.jpg","source":"https://assets.claude.com/969911a84d9b9a3c01a42960c6423300906c097b.png"},"curated-9e4ef9c155b6d9f3":{"url":"https://www.anthropic.com/news/3-5-models-and-computer-use","image":"previews/curated-9e4ef9c155b6d9f3.jpg","source":"https://assets.claude.com/9b69d9884b3f09f4af8745a9f6fe88155e6c666c.png"},"curated-a6c92f94a0af49f7":{"url":"https://www.anthropic.com/news/claude-3-7-sonnet","image":"previews/curated-a6c92f94a0af49f7.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"curated-4ec03078d3169fe5":{"url":"https://www.anthropic.com/news/claude-4","image":"previews/curated-4ec03078d3169fe5.jpg","source":"https://assets.claude.com/93b4c6dfe4a91568ce8819eaa9f630efc7d4936b.jpg"},"curated-18816edf464a073a":{"url":"https://www.anthropic.com/news/claude-sonnet-4-5","image":"previews/curated-18816edf464a073a.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"curated-57f01cae307e1cb1":{"url":"https://www.anthropic.com/news/claude-opus-4-5","image":"previews/curated-57f01cae307e1cb1.jpg","source":"https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"},"curated-6c20810f6d90adf9":{"url":"https://www.anthropic.com/news/claude-opus-4-6","image":"previews/curated-6c20810f6d90adf9.jpg","source":"https://assets.claude.com/01d06528567e4bd22c3ddedc87f609ee5716a009.png"},"curated-e11fcea9cd94bb20":{"url":"https://www.anthropic.com/news/claude-fable-5-mythos-5","image":"previews/curated-e11fcea9cd94bb20.jpg","source":"https://assets.claude.com/b7055119423427c40a0e4d84054aed17682b50a2.png"},"curated-c34a327604b5be4a":{"url":"https://www.anthropic.com/news/claude-opus-5","image":"previews/curated-c34a327604b5be4a.jpg","source":"https://assets.claude.com/54b7ab1d2c2521f83ae5d2da5f9d99321c370d24.png"},"curated-e7232d52f37fd859":{"url":"https://www.anthropic.com/claude-fable-and-mythos-5-1","image":"previews/curated-e7232d52f37fd859.jpg","source":"https://assets.claude.com/dde6495ae7f7b4e35858b5691ab379db2fd1bd81.jpg"},"curated-0dd3bed5c7dd1c27":{"url":"https://www.anthropic.com/claude-opus-5-5","image":"previews/curated-0dd3bed5c7dd1c27.jpg","source":"https://assets.claude.com/f4d37a1d1f582f53f4e89440062b649b6273a093.jpg"},"curated-a989f1582084d0cf":{"url":"https://www.anthropic.com/claude-fable-and-mythos-5-2","image":"previews/curated-a989f1582084d0cf.jpg","source":"https://assets.claude.com/21b3240f9264f8e4c8ab1390e2702cf1401b2367.jpg"},"curated-5685e97eef09b169":{"url":"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6","image":"previews/curated-5685e97eef09b169.jpg","source":"https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"},"curated-262864b706d9ad1e":{"url":"https://deepmind.google/blog/language-modelling-at-scale-gopher-ethical-considerations-and-retrieval/","image":"previews/curated-262864b706d9ad1e.jpg","source":"https://lh3.googleusercontent.com/Mntz8H4rZBsuv1WHxsSRfHgYFMVH2C7aTrANtsRgRdZlkpigFhK23AQveHFw_hjZfVUlZNlrWn0w5A3BM50B4tYvJ-p3rlPRCznyTE12A_oKhK6oGKU=w1200-h630-n-nu-rw"},"curated-b149d67be603663d":{"url":"https://blog.google/innovation-and-ai/products/google-palm-2-ai-large-language-model/","image":"previews/curated-b149d67be603663d.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/PaLM_API_Graphics-02_7JUvfqi.width-1300.png"},"curated-cb6dd5829498ea46":{"url":"https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/","image":"previews/curated-cb6dd5829498ea46.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemini_SS.width-1300.jpg"},"curated-6e97292e5baf3e66":{"url":"https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/","image":"previews/curated-6e97292e5baf3e66.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/final_gemini_1.5_blog_social_share_800x418.width-1300.png"},"curated-bd25a462035df271":{"url":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/","image":"previews/curated-bd25a462035df271.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog_gemini_hero_thumbnail.width-1300.png"},"curated-2d3f89dcb26c21ad":{"url":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/","image":"previews/curated-2d3f89dcb26c21ad.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2.5_keyword_social_share_text.width-1300.png"},"curated-eb38c9d37fb5f4b7":{"url":"https://blog.google/products-and-platforms/products/gemini/gemini-3/","image":"previews/curated-eb38c9d37fb5f4b7.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-3_model-blog_meta-dark.width-1300.jpg"},"curated-955f29f5051b93d6":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/","image":"previews/curated-955f29f5051b93d6.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-3.1_pro_meta_dark.width-1300.png"},"curated-f4ceaac705403a3b":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/","image":"previews/curated-f4ceaac705403a3b.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-3-5__keywordstatement__metacard__light.width-1300.png"},"curated-ef239918f16e1482":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/","image":"previews/curated-ef239918f16e1482.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-3-8_flash__blog__header__16-9__light.width-1300.png"},"curated-a92d7b7ef0e2da4d":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/","image":"previews/curated-a92d7b7ef0e2da4d.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_carbon_102726_social_share.width-1300.png"},"curated-d7c21c501eb23f12":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/","image":"previews/curated-d7c21c501eb23f12.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-4-hydrogen__key-art__lockup__16-9.width-1300.jpg"},"curated-be0aed2f51056a6d":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/","image":"previews/curated-be0aed2f51056a6d.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-4-neon__blog-header__sm.width-1300.png"},"curated-624afa75f327c5f9":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/","image":"previews/curated-624afa75f327c5f9.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png"},"curated-bbc9f70e777a5d3f":{"url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/","image":"previews/curated-bbc9f70e777a5d3f.jpg","source":"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png"},"curated-f1264aa80fec3066":{"url":"https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/","image":"previews/curated-f1264aa80fec3066.jpg","source":"https://about.fb.com/wp-content/uploads/2026/04/Introducing-Muse-Spark_Social-Share.jpg?w=1200"},"curated-ead189c6459e35de":{"url":"https://about.fb.com/news/2026/10/introducing-muse-wonder-models/","image":"previews/curated-ead189c6459e35de.jpg","source":"https://about.fb.com/wp-content/uploads/2026/10/museWonder_socialShare.jpg?w=1200"},"curated-6d48f103cdf7975c":{"url":"https://spacexsi.com/news/grok","image":"previews/curated-6d48f103cdf7975c.jpg","source":"https://spacexsi.com/images/news-covers/og/grok.png"},"curated-37101ed3cb78f384":{"url":"https://spacexsi.com/news/grok-2","image":"previews/curated-37101ed3cb78f384.jpg","source":"https://spacexsi.com/images/news-covers/og/grok-2.png"},"curated-4e307f90a15d3ef0":{"url":"https://spacexsi.com/news/grok-3","image":"previews/curated-4e307f90a15d3ef0.jpg","source":"https://spacexsi.com/images/news-covers/og/grok-3.png"},"curated-42f0cce423b551a3":{"url":"https://spacexsi.com/news/grok-4","image":"previews/curated-42f0cce423b551a3.jpg","source":"https://spacexsi.com/images/news-covers/og/grok-4.png"},"curated-d58fd12a3893f127":{"url":"https://spacexsi.com/news/grok-4-1","image":"previews/curated-d58fd12a3893f127.jpg","source":"https://spacexsi.com/images/news-covers/og/grok-4-1.png"},"curated-f3f0c1c2be05d389":{"url":"https://spacexsi.com/news/grok-4-5","image":"previews/curated-f3f0c1c2be05d389.jpg","source":"https://spacexsi.com/images/news-covers/og/grok-4-5.png"},"curated-29587b3b60d4706d":{"url":"https://spacexsi.com/news/grok-4-7","image":"previews/curated-29587b3b60d4706d.jpg","source":"https://spacexsi.com/images/news-covers/og/grok-4-7.png"},"curated-d2047bff08a414f1":{"url":"https://api-docs.deepseek.com/news/news1226/","image":"previews/curated-d2047bff08a414f1.jpg","source":"https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"},"curated-cac44aaad7915173":{"url":"https://api-docs.deepseek.com/news/news250120/","image":"previews/curated-cac44aaad7915173.jpg","source":"https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"},"curated-2067a21b0cac5fee":{"url":"https://api-docs.deepseek.com/news/news250821/","image":"previews/curated-2067a21b0cac5fee.jpg","source":"https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"},"curated-e504e066249495fb":{"url":"https://api-docs.deepseek.com/news/news251201/","image":"previews/curated-e504e066249495fb.jpg","source":"https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"},"curated-c0948e70c4f5d841":{"url":"https://api-docs.deepseek.com/news/news260424/","image":"previews/curated-c0948e70c4f5d841.jpg","source":"https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"},"curated-fe54be560bf95e2c":{"url":"https://api-docs.deepseek.com/news/news260813/","image":"previews/curated-fe54be560bf95e2c.jpg","source":"https://api-docs.deepseek.com/img/deepseek-social-card.jpeg"},"curated-b733f7d9a8589648":{"url":"https://qwen.ai/blog?id=qwen3.6","image":"previews/curated-b733f7d9a8589648.jpg","source":"https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png"},"curated-0b313aef200a7ab8":{"url":"https://qwen.ai/blog?id=qwen3.7&locale=en","image":"previews/curated-0b313aef200a7ab8.jpg","source":"https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png"},"curated-29578a85932db50f":{"url":"https://qwen.ai/blog?id=qwen3.8","image":"previews/curated-29578a85932db50f.jpg","source":"https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png"},"curated-756563a4144915c6":{"url":"https://qwen.ai/blog?id=qwen4-max","image":"previews/curated-756563a4144915c6.jpg","source":"https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png"},"curated-97dfb3695fde51af":{"url":"https://www.kimi.com/en/blog/kimi-k2","image":"previews/curated-97dfb3695fde51af.jpg","source":"https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-02-13/1d67h0e6dcmosb3rlfcsg?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1"},"curated-0fe8972dc78e3ebf":{"url":"https://www.kimi.com/en/blog/kimi-k2-thinking","image":"previews/curated-0fe8972dc78e3ebf.jpg","source":"https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-02-13/1d67h0hiav1fc645nt04g?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1"},"curated-15a49a2fc36da252":{"url":"https://www.kimi.com/en/blog/kimi-k2-5","image":"previews/curated-15a49a2fc36da252.jpg","source":"https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-02-13/1d67h0mv6rtp4tqfle5vg?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1"},"curated-c84785b7885bca32":{"url":"https://www.kimi.com/en/blog/kimi-k3","image":"previews/curated-c84785b7885bca32.jpg","source":"https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-07-31/1d9m7dtaav1fc646ddl70?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1"},"curated-ef4497dcc2f95d72":{"url":"https://www.kimi.com/en/blog/kimi-k3-1-pro","image":"previews/curated-ef4497dcc2f95d72.jpg","source":"https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/9558f8d5-08fc-42de-8e4e-339076e03895.webp"},"curated-eb0dcb75de831e47":{"url":"https://www.minimax.io/blog/minimax-m21","image":"previews/curated-eb0dcb75de831e47.jpg","source":"https://filecdn.minimax.chat/public/1d46c2a2-6c36-4739-b820-cee832d1ecf9.png"},"curated-d466ccc68189e7a5":{"url":"https://www.minimax.io/blog/minimax-m3","image":"previews/curated-d466ccc68189e7a5.jpg","source":"https://file.cdn.minimax.io/public/11649e5b-3f76-477e-a73d-2abc4882211c.png"},"curated-1765f1b18fbb2a78":{"url":"https://mistral.ai/news/announcing-mistral-7b/","image":"previews/curated-1765f1b18fbb2a78.jpg","source":"https://mistral.ai/cms-media/api/media/file/Thumbnail-Model-7b.jpg"},"curated-712051b24a2d9875":{"url":"https://mistral.ai/news/mixtral-of-experts/","image":"previews/curated-712051b24a2d9875.jpg","source":"https://mistral.ai/cms-media/api/media/file/thumbnail-01.jpg"},"curated-dd11d724bb1ba91d":{"url":"https://mistral.ai/news/mistral-large/","image":"previews/curated-dd11d724bb1ba91d.jpg","source":"https://mistral.ai/cms-media/api/media/file/Thumbnail-Model-Large%203.jpg"},"curated-6ba97c6c9a3f368d":{"url":"https://mistral.ai/news/mistral-large-2407/","image":"previews/curated-6ba97c6c9a3f368d.jpg","source":"https://mistral.ai/cms-media/api/media/file/Thumbnail-Model-Large%203.jpg"},"curated-3772caab2a3ff582":{"url":"https://mistral.ai/news/mistral-3/","image":"previews/curated-3772caab2a3ff582.jpg","source":"https://mistral.ai/cms-media/api/media/file/Thumbnail-Mistral%203.jpg"},"curated-6f131bbed5e7925d":{"url":"https://mistral.ai/news/mistral-large-4/","image":"previews/curated-6f131bbed5e7925d.jpg","source":"https://mistral.ai/cms-media/api/media/file/cover-mistral-sovereign%20copie.webp"},"curated-12be5a024826a820":{"url":"https://mistral.ai/news/mistral-5/","image":"previews/curated-12be5a024826a820.jpg","source":"https://mistral.ai/cms-media/api/media/file/Property%201%3DLandscape.jpg"},"curated-cf709a60227b47b2":{"url":"https://ai-2027.com/","image":"previews/curated-cf709a60227b47b2.jpg","source":"https://ai-2027.com/opengraph.png"},"curated-a348307123ac5e7a":{"url":"https://situational-awareness.ai/","image":"previews/curated-a348307123ac5e7a.jpg","source":"https://situational-awareness.ai/wp-content/uploads/2024/06/Benne-11.png"},"curated-b57bca4b0e7dd7a1":{"url":"https://ai-2040.com/","image":"previews/curated-b57bca4b0e7dd7a1.jpg","source":"https://ai-2040.com/opengraph-choose-a-path.png"},"curated-ddd93038c44fbd36":{"url":"https://arxiv.org/abs/2503.14499","image":"previews/curated-ddd93038c44fbd36.jpg","source":"https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"},"curated-915c332cd0aefa16":{"url":"https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/","image":"previews/curated-915c332cd0aefa16.jpg","source":"https://metr.org/assets/images/measuring-ai-ability-to-complete-long-tasks/length-of-tasks-log.png"},"curated-7397a6f8ef4f0857":{"url":"https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/","image":"previews/curated-7397a6f8ef4f0857.jpg","source":"https://metr.org/assets/images/time-horizon-domains/time-horizons-increasing.png"},"curated-6eded2452b901119":{"url":"https://metr.org/notes/2026-01-22-time-horizon-limitations/","image":"previews/curated-6eded2452b901119.jpg","source":"https://metr.org/assets/images/logo/og-image-logo.png"},"curated-8fe07f6610b6a046":{"url":"https://metr.org/blog/2026-01-29-time-horizon-1-1/","image":"previews/curated-8fe07f6610b6a046.jpg","source":"https://metr.org/assets/images/time-horizon-1-1/time-horizon-1-vs-1-1-hybrid.png"},"curated-4ed09959baf1505c":{"url":"https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/","image":"previews/curated-4ed09959baf1505c.jpg","source":"https://metr.org/assets/images/impact-of-modelling-assumptions-on-time-horizon-results/opus-curve-fits_og.png"},"curated-8fc804c23e07b61e":{"url":"https://metr.org/blog/2026-05-19-frontier-risk-report/","image":"previews/curated-8fc804c23e07b61e.jpg","source":"https://metr.org/assets/images/frontier-risk-report/frontier-risk-report-og.png"},"curated-7673c7bd721351c1":{"url":"https://metr.org/blog/2026-11-20-q4-2026-capability-update/","image":"previews/curated-7673c7bd721351c1.jpg","source":"https://metr.org/assets/images/q4-2026-capability-update/1eb15f15412f8e86-og.png"},"curated-a6f2659565e3b403":{"url":"https://www.dwarkesh.com/p/paul-christiano","image":"previews/curated-a6f2659565e3b403.jpg","source":"https://substackcdn.com/image/fetch/$s_!tSE9!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F68302fd1-d7a0-4ddf-a30d-abe22e6b5e95_3840x2160.png"},"curated-5153c90e5459a655":{"url":"https://www.dwarkesh.com/p/paul-christiano-2","image":"previews/curated-5153c90e5459a655.jpg","source":"https://substackcdn.com/image/fetch/$s_!KAhN!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8aba3bf6-15c5-4282-a4d9-b6245140e377_3525x1846.jpeg"},"curated-847756b2b9cfd7c3":{"url":"https://www.dwarkesh.com/p/dario-amodei","image":"previews/curated-847756b2b9cfd7c3.jpg","source":"https://substackcdn.com/image/fetch/$s_!K5kc!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffffe605c-58b9-408d-8ba2-7d1b64c789f3_1920x1080.png"},"curated-3381c5b10e177d61":{"url":"https://www.dwarkesh.com/p/dario-amodei-2","image":"previews/curated-3381c5b10e177d61.jpg","source":"https://substackcdn.com/image/fetch/$s_!xuTG!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F187852154%2F5723fd43-9712-418c-9427-9f60d7e5c03c%2Ftranscoded-1771001052.png"},"curated-ac4c4eb6f0c418cd":{"url":"https://www.dwarkesh.com/p/ryan-greenblatt","image":"previews/curated-ac4c4eb6f0c418cd.jpg","source":"https://substackcdn.com/image/fetch/$s_!FzOK!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F210737923%2F07f1f1b0-f21d-482a-b648-3c4f1b6c3c6b%2Ftranscoded-1786521947.png"},"curated-f1cc0cbef591a20e":{"url":"https://www.dwarkesh.com/p/ajeya-cotra","image":"previews/curated-f1cc0cbef591a20e.jpg","source":"https://substackcdn.com/image/fetch/$s_!fly3!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F213682035%2F6af3651c-3def-4be3-a92c-eeb9f2bba2ac%2Ftranscoded-1788276468.png"},"curated-5916add02dc8e0c6":{"url":"https://www.dwarkesh.com/p/noam-brown","image":"previews/curated-5916add02dc8e0c6.jpg","source":"https://substackcdn.com/image/fetch/$s_!pbzI!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-video.s3.amazonaws.com%2Fvideo_upload%2Fpost%2F216149332%2Fa3c93af3-89cf-40a6-9391-cf93f8ee707b%2Ftranscoded-1789652569.png"},"curated-41fcce1daacc771c":{"url":"https://lexfridman.com/ilya-sutskever/","image":"previews/curated-41fcce1daacc771c.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2020/05/thumb_ilya_sutskever.png"},"curated-6af6e09a04b1b4fd":{"url":"https://lexfridman.com/?p=4900","image":"previews/curated-6af6e09a04b1b4fd.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2022/01/thumb_yann_lecun_2.png"},"curated-71cff0a408c2e088":{"url":"https://lexfridman.com/demis-hassabis/","image":"previews/curated-71cff0a408c2e088.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2022/07/thumb_demis_hassabis.png"},"curated-25c832e8ba38e934":{"url":"https://lexfridman.com/andrej-karpathy/","image":"previews/curated-25c832e8ba38e934.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2022/10/thumb_andrej_karpathy.png"},"curated-13c76678ddf99cba":{"url":"https://lexfridman.com/sam-altman/","image":"previews/curated-13c76678ddf99cba.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2023/03/thumb_sam_altman.png"},"curated-f8b7bfdfdd354a0b":{"url":"https://lexfridman.com/eliezer-yudkowsky/","image":"previews/curated-f8b7bfdfdd354a0b.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2023/03/thumb_eliezer_yudkowsky.png"},"curated-5fbb7e8c29ea54a2":{"url":"https://lexfridman.com/max-tegmark-3/","image":"previews/curated-5fbb7e8c29ea54a2.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2023/04/thumb_max_tegmark_3.png"},"curated-b4950ad9a4b454c4":{"url":"https://lexfridman.com/yann-lecun-3/","image":"previews/curated-b4950ad9a4b454c4.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2024/03/thumb_yann_lecun_3.png"},"curated-2e22793520a25af8":{"url":"https://lexfridman.com/sam-altman-2/","image":"previews/curated-2e22793520a25af8.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2024/03/thumb_sam_altman_2.png"},"curated-2fc8607c9507c26f":{"url":"https://lexfridman.com/roman-yampolskiy/","image":"previews/curated-2fc8607c9507c26f.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2024/06/thumb_roman_yampolskiy.png"},"curated-b95235c2fa98349d":{"url":"https://lexfridman.com/dario-amodei/","image":"previews/curated-b95235c2fa98349d.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2024/11/thumb_dario_amodei.png"},"curated-706cbd18d4b68d71":{"url":"https://lexfridman.com/demis-hassabis-2/","image":"previews/curated-706cbd18d4b68d71.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2025/07/thumb_demis_hassabis_2.png"},"curated-55b3cd9597418975":{"url":"https://lexfridman.com/ai-sota-2026/","image":"previews/curated-55b3cd9597418975.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2026/01/thumb_ai_sota_2026.png"},"curated-4dd14eb82f05c04a":{"url":"https://lexfridman.com/daniel-kokotajlo/","image":"previews/curated-4dd14eb82f05c04a.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2026/12/thumb_daniel_kokotajlo_f598ceaf.jpg"},"curated-9a1076477d2e6003":{"url":"https://lexfridman.com/andrew-ng/","image":"previews/curated-9a1076477d2e6003.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2020/02/andrew_ng.jpg"},"curated-9699c6e30be948ab":{"url":"https://lexfridman.com/sundar-pichai/","image":"previews/curated-9699c6e30be948ab.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2025/06/thumb_sundar_pichai.png"},"curated-8bd06d7a6c479405":{"url":"https://lexfridman.com/francois-chollet-2/","image":"previews/curated-8bd06d7a6c479405.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2020/08/thumb_francois_chollet_2.png"},"curated-a0ce89fcc0baf599":{"url":"https://lexfridman.com/math-ai-crisis-transcript/","image":"previews/curated-a0ce89fcc0baf599.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2026/10/lex_fridman_podcast_social_1200x630.png"},"curated-283f1330a408c3f4":{"url":"https://lexfridman.com/boris-cherny-katelyn-lesse","image":"previews/curated-283f1330a408c3f4.jpg","source":"https://lexfridman.com/wordpress/wp-content/uploads/2026/12/thumb_boris_cherny_katelyn_lesse_a10ba1c6.jpg"},"curated-f1db7ce98881d890":{"url":"https://z.ai/blog/glm-5.4","image":"previews/curated-f1db7ce98881d890.jpg","source":"https://z-ai-bj.oss-cn-beijing.aliyuncs.com/prompts-rich-media-resources/5.4-blog/20261123-173242.jpeg?w=1280&h=720&fit=fill"}};
+const LOGOS={"METR":{"image":"logos/metr.png","source":"https://metr.org/assets/images/favicon/favicon.png"},"OpenAI":{"image":"logos/openai.png","source":"https://openai.com/favicon.ico?favicon.1ui9v3a-0dgo4.ico"},"Anthropic":{"image":"logos/anthropic.png","source":"https://www.anthropic.com/favicon.ico"},"80,000 Hours":{"image":"logos/80-000-hours.png","source":"https://80000hours.org/favicon.ico"},"Dwarkesh":{"image":"logos/dwarkesh.png","source":"https://substackcdn.com/image/fetch/$s_!sJZo!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F2ba3bcc4-643d-4197-98f2-e7439f9ae2d1%2Ffavicon.ico"},"YouTube":{"image":"logos/youtube.png","source":"https://www.youtube.com/s/desktop/10f48ce7/img/favicon.ico"},"AI Futures":{"image":"logos/ai-futures.png","source":"https://substackcdn.com/image/fetch/$s_!22OB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9f987c2f-db07-4bfb-bc19-18cea6b34b55%2Ffavicon.ico"},"Dario Amodei":{"image":"logos/dario-amodei.png","source":"https://darioamodei.com/icon.png?icon.13yuzt_kd_zr3.png"},"Very Narrow Bridge":{"image":"logos/very-narrow-bridge.png","source":"https://substackcdn.com/image/fetch/$s_!-q3c!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fda708a2b-5798-40da-a1a6-24b18267ff2b%2Ffavicon.ico"},"Planned Obsolescence":{"image":"logos/planned-obsolescence.png","source":"https://substackcdn.com/image/fetch/$s_!geUy!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F13b5091b-67d3-4df8-971d-cff16f144398%2Ffavicon.ico"},"Generality Labs":{"image":"logos/generality-labs.png","source":"https://generality.org/favicon-96x96.png"},"Import AI":{"image":"logos/import-ai.png","source":"https://substackcdn.com/image/fetch/$s_!ksbh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F031520ec-8765-4d1b-a233-67c6fdb6258a%2Ffavicon.ico"},"Trail of Bits":{"image":"logos/trail-of-bits.png","source":"https://blog.trailofbits.com/favicon.png"},"Redwood Research":{"image":"logos/redwood-research.png","source":"https://substackcdn.com/image/fetch/$s_!naEA!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0d382275-365e-4d62-bf76-f59fd0592028%2Ffavicon.ico"},"arXiv":{"image":"logos/arxiv.png","source":"https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png"},"The Hinton Lectures":{"image":"logos/hinton-lectures.png","source":"https://yt3.ggpht.com/8kv4RZAW-SqSaCzKS-_ibxHI4AKdY6bbRW7T59jwBgnSLSCYEppU3Ehivp93G9X5MAxNYvYAhFw=s176-c-k-c0x00ffffff-no-rj"},"Google DeepMind":{"image":"logos/google-deepmind.png","source":"https://storage.googleapis.com/gdm-deepmind-com-prod-public/icons/google_deepmind_2x_96dp.png"},"Meta":{"image":"logos/meta.png","source":"https://about.fb.com/wp-content/uploads/2021/10/meta-favicon.png?fit=16%2C16"},"xAI":{"image":"logos/xai.png","source":"https://spacexsi.com/favicon.ico?favicon.20vf3wo2fe309.ico?dpl=06d761ba48cd7fb2b255ea0cfde22b828941e284"},"Qwen":{"image":"logos/qwen.png","source":"https://qwenlm.github.io/favicon.png"},"Kimi":{"image":"logos/kimi.png","source":"https://www.kimi.com/favicon.ico?favicon.2xose2uy8nlv4.ico"},"MiniMax":{"image":"logos/minimax.png","source":"https://www.minimax.io/favicon.ico"},"Mistral":{"image":"logos/mistral.png","source":"https://mistral.ai/favicon.ico"},"AI Futures Project":{"image":"logos/ai-futures-project.png","source":"https://ai-2027.com/favicon.png"},"Leopold Aschenbrenner":{"image":"logos/leopold-aschenbrenner.png","source":"https://situational-awareness.ai/wp-content/uploads/2024/06/cropped-Untitled-design-1-32x32.png"},"Lex Fridman":{"image":"logos/lex-fridman.png","source":"https://lexfridman.com/wordpress/wp-content/uploads/2017/06/cropped-lex-favicon-4-1-32x32.png"}};
+const RETIRED=new Set(["anthropic-aligning-claude-2026-12-21", "anthropic-alignment-evaluations-2026-12-21", "anthropic-risk-report-2026-12-10", "metr-hawk-2026-12-17", "metr-monitorability-2026-12-15", "trello-c1891c5ebfcb95e5"]);
 const KEY="pablo-ai-reading-list-v1";
 const $=id=>document.getElementById(id);
-let storageOK=true, entries, knownSeedIds;
-try{
- const stored=localStorage.getItem(KEY), previous=stored?JSON.parse(stored):null;
- if(previous){
-  entries=Array.isArray(previous)?previous:previous.entries;
-  if(!Array.isArray(entries))throw Error("bad data");
-  knownSeedIds=new Set(Array.isArray(previous)?entries.map(e=>e.id):previous.knownSeedIds||entries.map(e=>e.id));
-  for(const seed of SEED)if(!knownSeedIds.has(seed.id)){if(!entries.some(e=>e.id===seed.id))entries.push(structuredClone(seed));knownSeedIds.add(seed.id)}
- }else{entries=structuredClone(SEED);knownSeedIds=new Set(SEED.map(e=>e.id))}
-}catch(e){entries=structuredClone(SEED);knownSeedIds=new Set(SEED.map(e=>e.id));storageOK=false}
-let selected="2026-12-22", view=new Date(2026,11,1), editId=null;
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fromDate=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const today=()=>ymd(new Date());
-function save(){
- try{localStorage.setItem(KEY,JSON.stringify({entries,knownSeedIds:[...knownSeedIds]}));$("save-status").textContent="Saved locally";storageOK=true}
- catch(error){$("save-status").textContent="Unable to save; export backup";storageOK=false}
-}
-function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
-function safeURL(s){try{let u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"?u.href:null}catch{return null}}
+function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function safeURL(s){try{let u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
 function dateText(s){return fromDate(s).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
-function updateSummary(){
- const done=entries.filter(e=>e.read).length;$("progress").textContent=done+" of "+entries.length+" completed · "+(entries.length-done)+" to read or watch";
- $("month-count").textContent=entries.filter(e=>e.date.startsWith(ymd(view).slice(0,7))).length+" entries this month";
+function canonical(u){try{const x=new URL(u);x.hash="";for(const k of [...x.searchParams.keys()])if(k.startsWith("utm_"))x.searchParams.delete(k);return x.href.replace(/\/$/,"")}catch{return u}}
+function readState(){
+ const raw=localStorage.getItem(KEY), parsed=raw?JSON.parse(raw):null;
+ const items=parsed?(Array.isArray(parsed)?parsed:parsed.entries):structuredClone(SEED);
+ if(!Array.isArray(items))throw Error("Invalid backup");
+ const seen=new Set(parsed?(Array.isArray(parsed)?items.map(e=>e.id):parsed.knownSeedIds||items.map(e=>e.id)):SEED.map(e=>e.id));
+ for(const seed of SEED)if(!seen.has(seed.id)){const existing=items.find(e=>e.id===seed.id||canonical(e.url)===canonical(seed.url));if(!existing)items.push(structuredClone(seed));else if(seed.read)existing.read=true;seen.add(seed.id)}
+ // The retired entry is deliberately removed from both legacy and future backups.
+ for(const id of RETIRED)seen.add(id);
+ for(const e of items){
+  if(e.id==="curated-f1db7ce98881d890"&&e.url==="https://huggingface.co/zai-org/GLM-5.4"){e.url="https://z.ai/blog/glm-5.4";e.title="GLM-5.4: Toward Generalized Coding with Our First Loop Transformer";}
+  const source=SEED.find(x=>x.id===e.id&&x.url===e.url);
+  if(source){e.duration=source.duration;e.source=source.source;if(source.category)e.category=source.category;if(source.mustRead!==undefined)e.mustRead=source.mustRead;if(source.durationSeconds)e.durationSeconds=source.durationSeconds;if(source.fullDuration)e.fullDuration=source.fullDuration;else delete e.fullDuration;}
+ }
+ return {entries:items.filter(e=>!RETIRED.has(e.id)),knownSeedIds:[...seen]}
+}
+let model;try{model=readState()}catch{model={entries:structuredClone(SEED),knownSeedIds:SEED.map(e=>e.id)};$("save-status").textContent="Stored list unavailable."}
+let view=new Date(new Date().getFullYear(),new Date().getMonth(),1),activeId=null,mode="month";
+function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+let weekStart=monday(new Date());
+const filters={topic:"",format:"",source:"",read:""};
+function category(e){
+ if(e.category)return e.category;
+ if(/forecast|timeline|intelligence explosion|pace the frontier|compute reallocation|situational awareness/i.test(e.title))return "AI forecasts";
+ if(e.type==="Podcast"||isPodcast(e))return "Interviews";
+ if(/benchmark|evaluation|metric|time horizon|SpireClimb|MirrorCode/i.test(e.title))return "Evaluations & benchmarks";
+ if(/alignment|control|risk|misalignment|safety|cyber|attack|agent/i.test(e.title))return "AI safety & alignment";
+ if(/governance|regulation|bills|law|audit/i.test(e.title))return "Governance";
+ return "Other"
+}
+function isPodcast(e){return e.type==="Podcast"||(e.type==="Video"&&(e.source==="Dwarkesh"||e.source==="80,000 Hours"&&e.title.startsWith("#")||e.source==="Lex Fridman"))}
+function mustRead(e){return e.mustRead===true || e.source==="The Hinton Lectures" || ["metr-alignment-2026-12-22","metr-control-2026-12-22","openai-safety-cases-2026-12-22"].includes(e.id)}
+function visibleEntries(){const f=filters.topic;return model.entries.filter(e=>!f||(f==="must"?mustRead(e):f==="models"?category(e)==="Model releases":f==="articles"?["Article","Paper"].includes(e.type):f==="podcasts"?isPodcast(e):f==="videos"?["Video","Podcast"].includes(e.type):true))}
+const pages=new Map();const compact=matchMedia("(max-width:740px)");
+function mutate(fn){
+ try{const latest=readState();fn(latest);localStorage.setItem(KEY,JSON.stringify(latest));model=latest;$("save-status").textContent="Saved locally";return true}
+ catch{const err=$("drawer-error");if(err)err.textContent="Unable to save. Keep this page open before refreshing."; $("save-status").textContent="Unable to save";return false}
+}
+function icon(type){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.6");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");
+ const path=document.createElementNS(svg.namespaceURI,"path");
+ path.setAttribute("d",type==="Video"?"M3 5h18v14H3z M10 9l5 3-5 3z":type==="Podcast"?"M4 12V9a8 8 0 0 1 16 0v3 M4 12h3v7H4z M17 12h3v7h-3z":"M6 3h9l4 4v14H6z M15 3v5h4 M9 12h7 M9 16h7");svg.append(path);return svg
+}
+function preview(entry){const meta=PREVIEWS[entry.id];return meta&&meta.url===entry.url?meta.image:null}
+function compactDuration(s){return (s||"").split("·")[0].trim().replace(/^~/,"").replace(/\s*min\b/g,"m").replace(/\s+summary\b/g,"").replace(/\s+(?=\d+m)/g," ").trim()||"—"}
+function timeLabel(entry){ // For combined summary/report durations, display the total, not an announcement-only estimate.
+ const s=entry.duration||"";
+ let match=s.match(/^(\d+)\s*min summary\s*·\s*(\d+)h\s*(\d+)m main report$/);
+ if(match){const mins=+match[1]+60*+match[2]+ +match[3];return Math.floor(mins/60)+"h "+(mins%60)+"m"}
+ return compactDuration(s)
+}
+function sourceLogo(entry){
+ let source=entry.source;
+ const url=safeURL(entry.url);
+ if(url&&/(^|\.)youtube\.com$|^youtu\.be$/.test(new URL(url).hostname)&&!LOGOS[source])source="YouTube";
+ const logo=LOGOS[source];
+ const fallback=()=>{const el=node("span","source-generic");el.title=entry.source||entry.type;el.append(icon(entry.type));return el};
+ if(!logo)return fallback();
+ const img=node("img","source-logo");img.src=logo.image;img.alt=source;img.title=source;img.onerror=()=>img.replaceWith(fallback());return img
+}
+function durationMinutes(e){
+ if(Number.isFinite(e.durationSeconds))return e.durationSeconds/60;
+ const label=timeLabel(e).toLowerCase();
+ const hours=label.match(/(\d+(?:\.\d+)?)\s*h/);
+ const range=label.match(/(\d+)\s*[–-]\s*(\d+)\s*m/);
+ const mins=label.match(/(\d+(?:\.\d+)?)\s*m/);
+ if(!hours&&!range&&!mins)return null;
+ return (hours?60*Number(hours[1]):0)+(range?(+range[1]+ +range[2])/2:mins?Number(mins[1]):0)
+}
+function totalTime(entries){
+ if(!entries.length)return "";
+ const values=entries.map(durationMinutes), known=values.filter(x=>x!==null);
+ if(!known.length)return "";
+ const n=Math.floor(known.reduce((a,b)=>a+b,0)),h=Math.floor(n/60),m=n%60;
+ return (h?h+"h"+(m?" "+m+"m":""):m+"m")
+}
+function makeCard(entry){
+ const b=node("button",(mode==="month"?"month-row":"preview-card")+(entry.read?" completed":""));b.type="button";b.dataset.id=entry.id;
+ b.setAttribute("aria-label",entry.title+", "+timeLabel(entry)+", "+(entry.read?"completed":"not completed"));b.title=entry.title;b.onclick=()=>openEntry(entry.id);
+ if(mode==="month"){
+  const label=node("span","month-title");label.append(node("span","text",entry.title));
+  b.append(sourceLogo(entry),label,node("span","month-duration",timeLabel(entry)),node("span","status-dot"));return b
+ }
+ const thumb=node("span","thumb"), imgURL=preview(entry);
+ function fallback(){thumb.replaceChildren(node("span","thumb-title",entry.title));thumb.className="thumb fallback"}
+ if(imgURL){thumb.classList.add("has-image");const img=node("img");img.alt="";img.src=imgURL;img.onerror=fallback;thumb.append(img)}else fallback();
+ const meta=node("span","meta");const time=node("span","time-with-status");time.append(sourceLogo(entry),node("span","",timeLabel(entry)));const end=node("span","time-with-status");end.append(icon(entry.type),node("span","status-dot"));meta.append(time,end);b.append(thumb,meta);b.onclick=()=>openEntry(entry.id);return b
+}
+let year=view.getFullYear();
+function renderYear(grid){
+ $("month-label").textContent=String(year);$("period-total").textContent="Time needed to read/watch everything: "+(totalTime(visibleEntries().filter(e=>e.date.startsWith(year+"-")))||"0m");
+ grid.style.gridTemplateRows="";grid.style.gridTemplateColumns="";
+ for(let m=0;m<12;m++){
+  const first=new Date(year,m,1),card=node("button","mini-month");card.type="button";
+  const name=first.toLocaleDateString("en-GB",{month:"long"});card.setAttribute("aria-label","Open "+name+" "+year);
+  card.append(node("span","mini-title",name));
+  const days=node("span","mini-week");for(const wd of ["M","T","W","T","F","S","S"])days.append(node("span","",wd));card.append(days);
+  const dates=node("span","mini-grid");const pad=(first.getDay()+6)%7,last=new Date(year,m+1,0).getDate();
+  for(let i=0;i<42;i++){const d=i-pad+1;const el=node("span","mini-date",d>0&&d<=last?String(d):"");
+   if(d>0&&d<=last){const iso=ymd(new Date(year,m,d));const entries=visibleEntries().filter(e=>e.date===iso);
+    if(entries.length){el.classList.add("has-items");el.title=entries.map(e=>e.title).join("\n");
+     const logos=node("span","mini-logos");for(const entry of entries){const badge=node("span","mini-logo-badge");badge.append(sourceLogo(entry));logos.append(badge)}el.append(logos)
+    }
+    if(iso===today())el.classList.add("is-today");
+   }dates.append(el)
+  }
+  card.append(dates);card.onclick=()=>{view=new Date(year,m,1);mode="month";pages.clear();renderCalendar()};grid.append(card)
+ }
 }
 function renderCalendar(){
  $("month-label").textContent=view.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
- const grid=$("calendar");grid.replaceChildren();
- const first=new Date(view.getFullYear(),view.getMonth(),1), pad=(first.getDay()+6)%7;
- const start=new Date(first);start.setDate(1-pad);
- const lastDate=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
- const days=Math.ceil((pad+lastDate)/7)*7;
- for(let i=0;i<days;i++){
-  const d=new Date(start);d.setDate(start.getDate()+i);const iso=ymd(d), rows=entries.filter(e=>e.date===iso);
-  const day=node("button","day");day.type="button";day.dataset.date=iso;
-  if(d.getMonth()!==view.getMonth())day.classList.add("other-month");
-  if(iso===selected)day.classList.add("selected");
+ const grid=$("calendar");grid.replaceChildren();grid.classList.toggle("weekly",mode==="week");grid.classList.toggle("yearly",mode==="year");
+ document.querySelector(".weekdays").classList.toggle("weekly-mobile",mode==="week");document.querySelector(".weekdays").classList.toggle("yearly-hidden",mode==="year");
+ $("prev").setAttribute("aria-label","Previous "+mode);$("next").setAttribute("aria-label","Next "+mode);$("month-view").setAttribute("aria-pressed",String(mode==="month"));$("year-view").setAttribute("aria-pressed",String(mode==="year"));document.querySelector(".view-toggle").dataset.view=mode;if(mode==="year"){renderYear(grid);return;}
+ const first=new Date(view.getFullYear(),view.getMonth(),1), start=mode==="week"?new Date(weekStart):monday(first);
+ const periodEnd=new Date(start);periodEnd.setDate(periodEnd.getDate()+6);
+ $("period-total").textContent="Time needed to read/watch everything: "+(totalTime(visibleEntries().filter(e=>mode==="week"?e.date>=ymd(start)&&e.date<=ymd(periodEnd):e.date.startsWith(ymd(view).slice(0,7))))||"0m");
+ const limit=mode==="week"?4:compact.matches?2:4;
+ const weeks=mode==="week"?1:Math.ceil(((first.getDay()+6)%7+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7);
+ const stacked=mode==="week"&&compact.matches;
+ grid.style.gridTemplateRows="repeat("+(stacked?7:weeks)+",minmax(0,1fr))";
+ grid.style.gridTemplateColumns="repeat("+(stacked?1:7)+",minmax(0,1fr))";
+ if(mode==="week"){
+  const end=new Date(start);end.setDate(end.getDate()+6);
+  const startLabel=start.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  const endLabel=end.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  $("month-label").textContent=startLabel+" – "+endLabel;
+ }
+ for(let i=0;i<weeks*7;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const iso=ymd(d),all=visibleEntries().filter(e=>e.date===iso);
+  const day=node("section","day");day.dataset.date=iso;day.setAttribute("aria-label",dateText(iso));
+  if(mode==="month"&&d.getMonth()!==view.getMonth())day.classList.add("other-month");
   if(iso===today())day.classList.add("today");
-  day.setAttribute("aria-label",dateText(iso)+", "+rows.length+" entries");day.setAttribute("aria-pressed",String(iso===selected));
-  day.append(node("span","date-num",String(d.getDate())));
-  for(const entry of rows.slice(0,3)){
-   const chip=node("span","cell-entry"+(entry.read?" watched":""));chip.append(node("span","status-dot"),node("span","",entry.title));chip.title=entry.title;day.append(chip)
-  }
-  if(rows.length>3)day.append(node("span","more","+"+(rows.length-3)+" more"));
-  day.onclick=()=>{selected=iso;view=new Date(d.getFullYear(),d.getMonth(),1);render();if(innerWidth<981)$("detail").scrollIntoView({behavior:"smooth",block:"start"})};
-  grid.append(day)
- }
- updateSummary()
-}
-function renderDetail(){
- $("day-label").textContent=dateText(selected);const box=$("entries");box.replaceChildren();
- const rows=entries.filter(e=>e.date===selected);
- if(!rows.length){let empty=node("div","empty");empty.append(node("p","","No entries for this day."));const b=node("button","btn","Add an entry");b.type="button";b.onclick=()=>openEditor();empty.append(b);box.append(empty);return}
- for(const entry of rows){
-  const piece=node("article","entry");const tags=node("div","tags");
-  tags.append(node("span","tag",entry.source||entry.type),node("span","time",entry.duration||entry.type));
-  const title=node("h3","",entry.title);piece.append(tags,title);
-  const url=safeURL(entry.url);
-  if(url){const link=node("a","entry-link","Open "+(entry.type==="Article"||entry.type==="Paper"?"article":"source")+" ↗");link.href=url;link.target="_blank";link.rel="noopener noreferrer";piece.append(link)}
-  const toggle=node("div","toggle-row");toggle.append(node("span","","Has Pablo "+(entry.type==="Video"?"watched":entry.type==="Podcast"?"listened to":"read")+" this?"));
-  const label=node("label","switch");const state=node("span","switch-state",entry.read?"Yes":"No");const check=node("input","");check.type="checkbox";check.checked=!!entry.read;check.setAttribute("aria-label","Completed: "+entry.title);label.append(state,check,node("span","slider"));toggle.append(label);piece.append(toggle);
-  check.onchange=()=>{entry.read=check.checked;state.textContent=entry.read?"Yes":"No";save();renderCalendar()};
-  for(const [key,caption,placeholder] of [["takeaways","Key takeaways","Add your key takeaways…"],["notes","Notes / questions","Add a note or question…"]]){
-   const field=node("label","field-label",caption);const area=node("textarea","");area.id=key+"-"+entry.id;field.htmlFor=area.id;area.placeholder=placeholder;area.value=entry[key]||"";
-   area.addEventListener("input",()=>{entry[key]=area.value;save()});piece.append(field,area)
-  }
-  const row=node("div","entry-footer");const edit=node("button","text-btn","Edit entry");edit.type="button";edit.onclick=()=>openEditor(entry);const del=node("button","text-btn delete-btn","Remove");del.type="button";del.onclick=()=>{if(confirm("Remove this entry and its notes?")){entries=entries.filter(e=>e.id!==entry.id);save();render()}};row.append(edit,del);piece.append(row);box.append(piece)
+  const top=node("div","day-top");const num=node("span","date-num",String(d.getDate()));num.dataset.weekday=d.toLocaleDateString("en-GB",{weekday:"short"});top.append(num);
+  const maxPage=Math.max(1,Math.ceil(all.length/limit)),page=Math.min(pages.get(iso)||0,maxPage-1);
+  if(maxPage>1){const b=node("button","more-btn",page===0?"+"+(all.length-limit):"‹ "+(page+1)+"/"+maxPage);b.title="More entries on "+dateText(iso);b.setAttribute("aria-label",b.title);b.onclick=()=>{pages.set(iso,(page+1)%maxPage);renderCalendar();grid.querySelector('[data-date="'+iso+'"] .more-btn')?.focus()};top.append(b)}
+  const rows=all.slice(page*limit,(page+1)*limit);const items=node("div","day-items"+(rows.length>1?" multi":"")+(rows.length>2?" many":""));
+  for(const e of rows)items.append(makeCard(e));
+  day.append(top,items);grid.append(day)
  }
 }
-function render(){renderCalendar();renderDetail()}
-function changeMonth(offset){view=new Date(view.getFullYear(),view.getMonth()+offset,1);const found=entries.find(e=>e.date.startsWith(ymd(view).slice(0,7)));selected=found?found.date:ymd(view);render()}
-$("prev").onclick=()=>changeMonth(-1);$("next").onclick=()=>changeMonth(1);$("today").onclick=()=>{selected=today();const d=fromDate(selected);view=new Date(d.getFullYear(),d.getMonth(),1);render()};
-function openEditor(entry){
- editId=entry?.id||null;$("modal-heading").textContent=entry?"Edit entry":"Add entry";
- $("entry-title").value=entry?.title||"";$("entry-url").value=entry?.url||"";$("entry-date").value=entry?.date||selected;$("entry-source").value=entry?.source||"";$("entry-type").value=entry?.type||"Article";$("entry-duration").value=entry?.duration||"";$("entry-url").setCustomValidity("");
- $("entry-dialog").showModal();$("entry-title").focus()
+function openEntry(id){
+ activeId=id;renderEntry();if(!$("drawer").open)$("drawer").showModal();
 }
-$("entry-url").oninput=()=>$("entry-url").setCustomValidity("");
-$("new-entry").onclick=()=>openEditor();$("add-on-day").onclick=()=>openEditor();$("cancel").onclick=()=>$("entry-dialog").close();
-$("entry-form").onsubmit=e=>{
- e.preventDefault();const url=safeURL($("entry-url").value.trim());if(!url){$("entry-url").setCustomValidity("Use an http or https source link.");$("entry-url").reportValidity();return}
- const fresh={title:$("entry-title").value.trim(),url,date:$("entry-date").value,source:$("entry-source").value.trim(),type:$("entry-type").value,duration:$("entry-duration").value.trim()};if(!fresh.title)return;
- const existing=entries.find(e=>e.id===editId);
- if(existing)Object.assign(existing,fresh);else entries.push({...fresh,id:crypto.randomUUID?.()||Date.now()+"-"+Math.random(),read:false,takeaways:"",notes:""});
- selected=fresh.date;const d=fromDate(selected);view=new Date(d.getFullYear(),d.getMonth(),1);save();$("entry-dialog").close();render();
-};
-$("export").onclick=()=>{const blob=new Blob([JSON.stringify({version:1,entries,knownSeedIds:[...knownSeedIds]},null,2)],{type:"application/json"}), url=URL.createObjectURL(blob), a=node("a","");a.href=url;a.download="ai-reading-list-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$("import").onclick=()=>$("file").click();
-$("file").onchange=async()=>{
- const file=$("file").files[0];if(!file)return;
- try{
-  const raw=JSON.parse(await file.text()), data=Array.isArray(raw)?raw:raw.entries;
-  if(!Array.isArray(data)||data.length>5000)throw Error("Invalid backup");
-  const valid=data.every(e=>e&&typeof e.title==="string"&&typeof e.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&ymd(fromDate(e.date))===e.date&&safeURL(e.url));
-  if(!valid)throw Error("Invalid entry in backup");
-  if(confirm("Replace the current reading list with this backup?")){
-   const ids=new Set();entries=data.map(e=>{let id=String(e.id||crypto.randomUUID());if(ids.has(id))id=crypto.randomUUID();ids.add(id);return {id,date:e.date,title:e.title,url:safeURL(e.url),source:String(e.source||""),type:["Article","Video","Podcast","Paper"].includes(e.type)?e.type:"Article",duration:String(e.duration||""),read:e.read===true,takeaways:String(e.takeaways||""),notes:String(e.notes||"")}});
-   knownSeedIds=new Set([...SEED.map(e=>e.id),...(Array.isArray(raw.knownSeedIds)?raw.knownSeedIds:[])]);if(entries.length){selected=entries[0].date;const d=fromDate(selected);view=new Date(d.getFullYear(),d.getMonth(),1)}save();render()
-  }
- }catch(error){alert("Could not import this backup. Please select a valid reading list JSON file.")}
- $("file").value="";
-};
-render();if(storageOK)save();else $("save-status").textContent="Local storage unavailable";
+function renderEntry(){
+ const entry=model.entries.find(e=>e.id===activeId);if(!entry){if($("drawer").open)$("drawer").close();return}
+ $("entry-date").textContent=dateText(entry.date);
+ const box=$("drawer-body");box.replaceChildren();
+ const image=preview(entry);
+ if(image){const img=node("img","drawer-image");img.src=image;img.alt="";img.onerror=()=>img.remove();box.append(img)}
+ const tags=node("div","eyebrow");tags.append(icon(entry.type),node("span","",[entry.source,timeLabel(entry)].filter(Boolean).join(" · ")));box.append(tags);
+ if(entry.fullDuration)box.append(node("p","full-duration","With appendices: "+entry.fullDuration));if(entry.metadataNote)box.append(node("p","full-duration",entry.metadataNote));
+ const h=node("h2","",entry.title);h.id="entry-heading";box.append(h);
+ const url=safeURL(entry.url);if(url){const a=node("a","source-link","Open "+(entry.type==="Article"||entry.type==="Paper"?"article":"source")+" ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";box.append(a)}
+ const row=node("div","toggle-row");row.append(node("span","","Has Pablo "+(entry.type==="Video"?"watched":entry.type==="Podcast"?"listened to":"read")+" this?"));
+ const label=node("label","switch"),state=node("span","",entry.read?"Yes":"No"),check=node("input");
+ check.type="checkbox";check.checked=!!entry.read;check.setAttribute("aria-label","Completed: "+entry.title);label.append(state,check,node("span","slider"));row.append(label);box.append(row);
+ check.onchange=()=>{const value=check.checked;if(mutate(m=>{const e=m.entries.find(e=>e.id===entry.id);if(e)e.read=value})){state.textContent=value?"Yes":"No";renderCalendar()}else check.checked=!value};
+ for(const [key,caption,placeholder] of [["takeaways","Key takeaways","Add your key takeaways…"],["notes","Notes / questions","Add a note or question…"]]){
+  const l=node("label","field-label",caption),area=node("textarea");area.id=key+"-"+entry.id;l.htmlFor=area.id;area.placeholder=placeholder;area.value=entry[key]||"";
+  area.addEventListener("input",()=>{const v=area.value;mutate(m=>{const e=m.entries.find(e=>e.id===entry.id);if(e)e[key]=v})});box.append(l,area)
+ }
+ const err=node("p","save-error");err.id="drawer-error";err.setAttribute("role","status");box.append(err);box.scrollTop=0;
+}
+$("close").onclick=()=>$("drawer").close();
+$("drawer").addEventListener("click",e=>{if(e.target===$("drawer")){const r=$("drawer").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("drawer").close()}});
+$("drawer").addEventListener("close",()=>{const id=activeId;activeId=null;[...document.querySelectorAll(".preview-card,.month-row")].find(x=>x.dataset.id===id)?.focus()});
+function month(offset){
+ if(mode==="year")year+=offset;else if(mode==="week"){weekStart=new Date(weekStart);weekStart.setDate(weekStart.getDate()+offset*7)}
+ else view=new Date(view.getFullYear(),view.getMonth()+offset,1);pages.clear();renderCalendar()
+}
+function changeView(next){
+ if(next===mode)return;
+ const now=new Date();
+ if(mode==="week"){const mid=new Date(weekStart);mid.setDate(mid.getDate()+3);view=new Date(mid.getFullYear(),mid.getMonth(),1)}
+ if(mode==="year")view=new Date(year,year===now.getFullYear()?now.getMonth():0,1);
+ if(next==="year")year=view.getFullYear();
+ if(next==="week")weekStart=monday(now.getFullYear()===view.getFullYear()&&now.getMonth()===view.getMonth()?now:view);
+ mode=next;pages.clear();renderCalendar()
+}
+$("month-view").onclick=()=>changeView("month");$("year-view").onclick=()=>changeView("year");
+$("prev").onclick=()=>month(-1);$("next").onclick=()=>month(1);compact.addEventListener("change",()=>{pages.clear();renderCalendar()});
+$("filter-picker").onchange=()=>{filters.topic=$("filter-picker").value;pages.clear();renderCalendar();renderSearch()};
+function renderSearch(){const q=$("search-input").value.trim().toLowerCase(),box=$("search-results");box.replaceChildren();box.hidden=!q;if(!q)return;const tokens=q.split(/\s+/);const result=visibleEntries().filter(e=>tokens.every(t=>(e.title+" "+e.source+" "+category(e)).toLowerCase().includes(t))).sort((a,b)=>b.date.localeCompare(a.date));
+ for(const e of result.slice(0,40)){const b=node("button","search-result");b.type="button";const c=node("span","search-result-content");c.append(node("span","search-result-title",e.title),node("span","search-result-meta",e.source+" · "+dateText(e.date)+" · "+timeLabel(e)));b.append(sourceLogo(e),c);b.onclick=()=>{const d=fromDate(e.date);view=new Date(d.getFullYear(),d.getMonth(),1);mode="month";pages.clear();renderCalendar();$("search-input").value="";box.hidden=true;openEntry(e.id)};box.append(b)}
+ if(!result.length)box.append(node("p","search-empty","No matching entries."));
+}
+$("search-input").oninput=renderSearch;$("search-input").onfocus=renderSearch;$("search-input").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("search-results").querySelector("button")?.click()}if(e.key==="Escape")$("search-results").hidden=true};
+document.addEventListener("click",e=>{if(!e.target.closest(".search-wrap"))$("search-results").hidden=true});
+window.addEventListener("storage",e=>{if(e.key!==KEY)return;try{model=readState();renderCalendar();if(activeId&&!document.activeElement?.matches("textarea"))renderEntry()}catch{}});
+renderCalendar();
 </script>
 </body>
 </html>
