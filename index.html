@@ -166,6 +166,7 @@ h2{margin:8px 0 12px;font-size:25px;line-height:1.22;font-weight:650;letter-spac
 .source-link{color:var(--accent-dark);text-decoration:none;font-weight:600;font-size:13px;display:inline-block;margin-bottom:19px}
 .source-link:hover{text-decoration:underline}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:7px;background:#f9e4cf;margin-bottom:17px;font-size:13px}
+.published-status{font-weight:600;color:var(--muted)}.published-status.is-done{color:#42774d}.published-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:13px;margin-top:6px}
 .switch{display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
 .switch input{position:absolute;opacity:0;right:0;width:39px;height:23px}
 .slider{display:inline-block;width:38px;height:22px;border-radius:20px;background:#d4ad8b;position:relative;transition:background .15s}
@@ -254,7 +255,7 @@ const SEED = [
     "url": "https://80000hours.org/podcast/episodes/verify-ai-slowdown-vcad/",
     "type": "Video",
     "duration": "15 min",
-    "read": false,
+    "read": true,
     "takeaways": "",
     "notes": ""
   },
@@ -313,7 +314,7 @@ const SEED = [
     "source": "arXiv",
     "url": "https://arxiv.org/pdf/2510.16380",
     "type": "Paper",
-    "read": false,
+    "read": true,
     "duration": "31m",
     "takeaways": "",
     "notes": "",
@@ -375,7 +376,7 @@ const SEED = [
     "source": "Anthropic",
     "url": "https://www.anthropic.com/research/multiagent-systems",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "21m",
     "takeaways": "",
     "notes": ""
@@ -497,7 +498,7 @@ const SEED = [
     "source": "Epoch AI",
     "url": "https://x.com/EpochAIResearch/status/2100704765332394255",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "1m",
     "takeaways": "",
     "notes": ""
@@ -521,7 +522,7 @@ const SEED = [
     "source": "Epoch AI",
     "url": "https://epoch.ai/publications/ai-systems-are-improving-rapidly-at-slay-the-spire-and-its-sequel",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "12m",
     "takeaways": "",
     "notes": ""
@@ -533,7 +534,7 @@ const SEED = [
     "source": "METR",
     "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "23m",
     "takeaways": "",
     "notes": "",
@@ -546,7 +547,7 @@ const SEED = [
     "source": "The New York Times",
     "url": "https://www.nytimes.com/2026/11/05/technology/dario-amodei-anthropic-ai.html",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "",
     "takeaways": "",
     "notes": "",
@@ -561,7 +562,7 @@ const SEED = [
     "type": "Video",
     "duration": "1h 30m",
     "durationSeconds": 5442,
-    "read": false,
+    "read": true,
     "takeaways": "",
     "notes": ""
   },
@@ -574,7 +575,7 @@ const SEED = [
     "type": "Video",
     "duration": "1h 26m",
     "durationSeconds": 5210,
-    "read": false,
+    "read": true,
     "takeaways": "",
     "notes": ""
   },
@@ -587,7 +588,7 @@ const SEED = [
     "type": "Video",
     "duration": "1h 18m",
     "durationSeconds": 4726,
-    "read": false,
+    "read": true,
     "takeaways": "",
     "notes": ""
   },
@@ -598,7 +599,7 @@ const SEED = [
     "source": "AI Futures",
     "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "1h 36m",
     "takeaways": "",
     "notes": ""
@@ -610,7 +611,7 @@ const SEED = [
     "source": "OpenAI",
     "url": "https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "11m",
     "takeaways": "",
     "notes": ""
@@ -635,7 +636,7 @@ const SEED = [
     "source": "OpenAI",
     "url": "https://openai.com/index/the-silent-consensus/",
     "type": "Article",
-    "read": false,
+    "read": true,
     "duration": "14m",
     "takeaways": "",
     "notes": ""
@@ -2638,22 +2639,9 @@ function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.classNa
 function safeURL(s){try{let u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
 function dateText(s){return fromDate(s).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 function canonical(u){try{const x=new URL(u);x.hash="";for(const k of [...x.searchParams.keys()])if(k.startsWith("utm_"))x.searchParams.delete(k);return x.href.replace(/\/$/,"")}catch{return u}}
-function readState(){
- const raw=localStorage.getItem(KEY), parsed=raw?JSON.parse(raw):null;
- const items=parsed?(Array.isArray(parsed)?parsed:parsed.entries):structuredClone(SEED);
- if(!Array.isArray(items))throw Error("Invalid backup");
- const seen=new Set(parsed?(Array.isArray(parsed)?items.map(e=>e.id):parsed.knownSeedIds||items.map(e=>e.id)):SEED.map(e=>e.id));
- for(const seed of SEED)if(!seen.has(seed.id)){const existing=items.find(e=>e.id===seed.id||canonical(e.url)===canonical(seed.url));if(!existing)items.push(structuredClone(seed));else if(seed.read)existing.read=true;seen.add(seed.id)}
- // The retired entry is deliberately removed from both legacy and future backups.
- for(const id of RETIRED)seen.add(id);
- for(const e of items){
-  if(e.id==="curated-f1db7ce98881d890"&&e.url==="https://huggingface.co/zai-org/GLM-5.4"){e.url="https://z.ai/blog/glm-5.4";e.title="GLM-5.4: Toward Generalized Coding with Our First Loop Transformer";}
-  const source=SEED.find(x=>x.id===e.id&&x.url===e.url);
-  if(source){e.duration=source.duration;e.source=source.source;if(source.category)e.category=source.category;if(source.mustRead!==undefined)e.mustRead=source.mustRead;if(source.durationSeconds)e.durationSeconds=source.durationSeconds;if(source.fullDuration)e.fullDuration=source.fullDuration;else delete e.fullDuration;}
- }
- return {entries:items.filter(e=>!RETIRED.has(e.id)),knownSeedIds:[...seen]}
-}
-let model;try{model=readState()}catch{model={entries:structuredClone(SEED),knownSeedIds:SEED.map(e=>e.id)};$("save-status").textContent="Stored list unavailable."}
+// The deployed site is a static, read-only snapshot. Only the loopback editor can save.
+const EDITABLE = ["http://127.0.0.1:8765","http://localhost:8765"].includes(location.origin);
+let model={entries:structuredClone(SEED),knownSeedIds:SEED.map(e=>e.id)};
 let view=new Date(new Date().getFullYear(),new Date().getMonth(),1),activeId=null,mode="month";
 function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
 let weekStart=monday(new Date());
@@ -2671,9 +2659,23 @@ function isPodcast(e){return e.type==="Podcast"||(e.type==="Video"&&(e.source===
 function mustRead(e){return e.mustRead===true || e.source==="The Hinton Lectures" || ["metr-alignment-2026-12-22","metr-control-2026-12-22","openai-safety-cases-2026-12-22"].includes(e.id)}
 function visibleEntries(){const f=filters.topic;return model.entries.filter(e=>!f||(f==="must"?mustRead(e):f==="models"?category(e)==="Model releases":f==="articles"?["Article","Paper"].includes(e.type):f==="podcasts"?isPodcast(e):f==="videos"?["Video","Podcast"].includes(e.type):true))}
 const pages=new Map();const compact=matchMedia("(max-width:740px)");
-function mutate(fn){
- try{const latest=readState();fn(latest);localStorage.setItem(KEY,JSON.stringify(latest));model=latest;$("save-status").textContent="Saved locally";return true}
- catch{const err=$("drawer-error");if(err)err.textContent="Unable to save. Keep this page open before refreshing."; $("save-status").textContent="Unable to save";return false}
+let saveQueue=Promise.resolve();
+function saveField(entryId,key,value){
+ if(!EDITABLE)return;
+ const e=model.entries.find(e=>e.id===entryId);if(!e)return;
+ e[key]=value;
+ const status=$("save-status");status.textContent="Saving locally…";
+ saveQueue=saveQueue.catch(()=>{}).then(async()=>{
+  try{
+   const r=await fetch("/__reading_edit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:entryId,key,value}),keepalive:true});
+   if(!r.ok)throw Error(await r.text());
+   status.textContent="Saved to local source";
+   const err=$("drawer-error");if(err)err.textContent="";
+  }catch(error){
+   status.textContent="Local save failed";const err=$("drawer-error");if(err)err.textContent="Local save failed. Keep this page open and restart the editor before publishing.";
+   console.error(error);
+  }
+ });
 }
 function icon(type){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -2793,14 +2795,24 @@ function renderEntry(){
  const h=node("h2","",entry.title);h.id="entry-heading";box.append(h);
  const url=safeURL(entry.url);if(url){const a=node("a","source-link","Open "+(entry.type==="Article"||entry.type==="Paper"?"article":"source")+" ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";box.append(a)}
  const row=node("div","toggle-row");row.append(node("span","","Has Pablo "+(entry.type==="Video"?"watched":entry.type==="Podcast"?"listened to":"read")+" this?"));
- const label=node("label","switch"),state=node("span","",entry.read?"Yes":"No"),check=node("input");
- check.type="checkbox";check.checked=!!entry.read;check.setAttribute("aria-label","Completed: "+entry.title);label.append(state,check,node("span","slider"));row.append(label);box.append(row);
- check.onchange=()=>{const value=check.checked;if(mutate(m=>{const e=m.entries.find(e=>e.id===entry.id);if(e)e.read=value})){state.textContent=value?"Yes":"No";renderCalendar()}else check.checked=!value};
- for(const [key,caption,placeholder] of [["takeaways","Key takeaways","Add your key takeaways…"],["notes","Notes / questions","Add a note or question…"]]){
-  const l=node("label","field-label",caption),area=node("textarea");area.id=key+"-"+entry.id;l.htmlFor=area.id;area.placeholder=placeholder;area.value=entry[key]||"";
-  area.addEventListener("input",()=>{const v=area.value;mutate(m=>{const e=m.entries.find(e=>e.id===entry.id);if(e)e[key]=v})});box.append(l,area)
+ const state=node("span","",entry.read?"Yes":"No");
+ if(EDITABLE){
+  const label=node("label","switch"),check=node("input");check.type="checkbox";check.checked=!!entry.read;check.setAttribute("aria-label","Completed: "+entry.title);label.append(state,check,node("span","slider"));row.append(label);
+  check.onchange=()=>{const value=check.checked;saveField(entry.id,"read",value);state.textContent=value?"Yes":"No";renderCalendar()};
+ }else{
+  const status=node("span","published-status",entry.read?"Yes":"No");status.classList.toggle("is-done",!!entry.read);row.append(status);
  }
- const err=node("p","save-error");err.id="drawer-error";err.setAttribute("role","status");box.append(err);box.scrollTop=0;
+ box.append(row);
+ for(const [key,caption,placeholder] of [["takeaways","Key takeaways","Add your key takeaways…"],["notes","Notes / questions","Add a note or question…"]]){
+  if(EDITABLE){
+   const l=node("label","field-label",caption),area=node("textarea");area.id=key+"-"+entry.id;l.htmlFor=area.id;area.placeholder=placeholder;area.value=entry[key]||"";
+   area.addEventListener("input",()=>saveField(entry.id,key,area.value));box.append(l,area);
+  }else if(entry[key]){
+   box.append(node("h3","field-label",caption),node("p","published-note",entry[key]));
+  }
+ }
+ if(EDITABLE){const err=node("p","save-error");err.id="drawer-error";err.setAttribute("role","status");box.append(err)}
+ box.scrollTop=0;
 }
 $("close").onclick=()=>$("drawer").close();
 $("drawer").addEventListener("click",e=>{if(e.target===$("drawer")){const r=$("drawer").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("drawer").close()}});
@@ -2827,7 +2839,6 @@ function renderSearch(){const q=$("search-input").value.trim().toLowerCase(),box
 }
 $("search-input").oninput=renderSearch;$("search-input").onfocus=renderSearch;$("search-input").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("search-results").querySelector("button")?.click()}if(e.key==="Escape")$("search-results").hidden=true};
 document.addEventListener("click",e=>{if(!e.target.closest(".search-wrap"))$("search-results").hidden=true});
-window.addEventListener("storage",e=>{if(e.key!==KEY)return;try{model=readState();renderCalendar();if(activeId&&!document.activeElement?.matches("textarea"))renderEntry()}catch{}});
 renderCalendar();
 </script>
 </body>
