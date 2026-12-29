@@ -134,5 +134,9 @@
   "Z.ai": {
     "image": "logos/z-ai.png",
     "source": "https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5-blog/z-icon.png"
+  },
+  "The New York Times": {
+    "image": "logos/nyt.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_T_icon.svg"
   }
 }

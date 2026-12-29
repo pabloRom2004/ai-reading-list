@@ -1743,5 +1743,11 @@
     "url": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development",
     "image": "previews/neel-nanda-deepmind-resignation-2026-12-18.jpg",
     "source": "https://i.guim.co.uk/img/media/6c8978138334eda548cabc28d126f2f7faa17f46/347_0_3497_2797/master/3497.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=5549670663ce281cc6690d5d6970d5aa"
+  },
+  "nyt-ai-safety-congress-hearing-2026-12-29": {
+    "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+    "image": "previews/nyt-ai-safety-congress-hearing-2026-12-29.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_T_icon.svg",
+    "generated": true
   }
 }
