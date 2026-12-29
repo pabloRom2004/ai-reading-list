@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pablo's AI Safety Reading List</title>
+<title>Pablo's Attempt to Keep Up with AI Safety News</title>
 <link rel="icon" type="image/png" href="pablo-favicon.png">
 <style>
 :root{color-scheme:light;--bg:#f4ddc7;--paper:#fff5e8;--cell:#f9e5d3;--ink:#292421;--muted:#a37656;--accent:#bf6834;--accent-dark:#995024;--line:#dfb99b;--fade:#eecfb4}
@@ -15,7 +15,7 @@ button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
 main{height:100%;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:25px clamp(12px,2.7vw,38px) 20px;gap:0;max-width:1920px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:9px 14px;padding:0 0 17px}
-h1{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(20px,2.3vw,31px);font-weight:600;line-height:1.15;letter-spacing:-1px}
+h1{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(20px,2.1vw,28px);font-weight:600;line-height:1.15;letter-spacing:-.8px;min-width:0}
 .month-nav{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .period-heading{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;margin-right:8px}
 .period-total{font-size:12px;font-weight:550;color:var(--muted);margin:0}
@@ -26,8 +26,14 @@ h1{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(20px,2.3vw,
 #month-label{margin:0 0 0 0;font-size:clamp(15px,1.8vw,24px);font-weight:600;letter-spacing:-.5px;white-space:nowrap}
 .filter-tools{display:flex;align-items:center;gap:8px;flex:none}
 .filter-wrap,.search-wrap{position:relative}
-#filter-picker{height:34px;max-width:145px;font:inherit;font-size:12px;font-weight:600;border:1px solid #d9a37c;border-radius:7px;background:#f2c9a7;color:var(--accent-dark);padding:4px 7px;cursor:pointer}
-@media(max-width:740px){#filter-picker{height:28px;font-size:10px;max-width:113px}}
+.filter-wrap{width:34px;height:34px;flex:none}
+.filter-icon{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;border:1px solid #d9a37c;background:#f2c9a7;color:var(--accent-dark);transition:background .15s,color .15s}
+.filter-icon svg{width:18px;height:18px}
+.filter-wrap:hover .filter-icon{background:#e9b78e}
+.filter-wrap:has(#filter-picker:focus-visible) .filter-icon{outline:2px solid var(--accent-dark);outline-offset:2px}
+.filter-wrap.active .filter-icon{background:var(--accent);color:#fff7ec}
+#filter-picker{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
+@media(max-width:740px){.filter-wrap{width:29px;height:29px}.filter-icon svg{width:15px;height:15px}}
 .filter-button{display:flex;align-items:center;gap:5px;min-height:34px;border:1px solid #d9a37c;border-radius:7px;background:#f2c9a7;color:var(--accent-dark);padding:5px 8px;font-size:12px;font-weight:600}
 .filter-button.active{background:var(--accent);color:#fff}
 .filter-button svg{width:15px;height:15px}
@@ -47,7 +53,7 @@ h1{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(20px,2.3vw,
 @media(max-width:740px){.filter-tools{gap:4px}.filter-button{min-height:28px;padding:4px 6px;font-size:10px}#search-input{height:28px;width:100px;font-size:11px}.filter-menu{left:0}.search-results{right:0}.title-group{gap:6px}}
 .profile-photo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:1px solid #d9b696}
 @media(max-width:740px){.profile-photo{width:29px;height:29px}h1{gap:6px}}
-.title-group{display:flex;align-items:center;gap:13px;min-width:0;flex-shrink:0}
+.title-group{display:flex;align-items:center;gap:13px;min-width:0;flex-shrink:1}
 .view-toggle{--segment:65px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,var(--segment));align-items:center;background:#f0ceb2;border:1px solid #d9a37c;padding:3px;border-radius:999px;flex:none}
 .view-toggle::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:var(--segment);border-radius:999px;background:var(--accent);transition:transform .28s cubic-bezier(.2,.75,.3,1)}
 .view-toggle[data-view="month"]::before{transform:translateX(var(--segment))}
@@ -193,9 +199,9 @@ textarea::placeholder{color:#b18d70}
 <body>
 <main>
 <header>
-<div class="title-group"><h1><img class="profile-photo" src="pablo-profile.jpg" alt="" width="40" height="40"><span>Pablo's AI Safety Reading List</span></h1>
+<div class="title-group"><h1><img class="profile-photo" src="pablo-profile.jpg" alt="" width="40" height="40"><span>Pablo's Attempt to Keep Up with AI Safety News</span></h1>
 <div class="view-toggle" data-view="month" role="group" aria-label="Calendar view"><button id="year-view" aria-pressed="false">Year</button><button id="month-view" aria-pressed="true">Month</button></div><div class="filter-tools">
-<div class="filter-wrap"><label class="sr-only" for="filter-picker">Filter entries</label><select id="filter-picker" aria-label="Filter entries"><option value="">All</option><option value="must">Absolute Must Read</option><option value="models">Model Releases</option><option value="articles">Articles &amp; Papers</option><option value="podcasts">Podcasts</option><option value="videos">Videos</option></select></div>
+<div class="filter-wrap"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><label class="sr-only" for="filter-picker">Filter entries</label><select id="filter-picker" aria-label="Filter entries"><option value="">All</option><option value="must">Absolute Must Read</option><option value="models">Model Releases</option><option value="articles">Articles &amp; Papers</option><option value="podcasts">Podcasts</option><option value="videos">Videos</option></select></div>
 <div class="search-wrap"><label class="sr-only" for="search-input">Search the reading list</label><input type="search" id="search-input" placeholder="Search…" autocomplete="off"><div id="search-results" class="search-results" hidden></div></div></div></div>
 <nav class="month-nav" aria-label="Calendar navigation">
 <div class="period-heading"><h2 id="month-label"></h2><span id="period-total" class="period-total" aria-label="Total reading and viewing time"></span></div>
@@ -2894,7 +2900,7 @@ function changeView(next){
 }
 $("month-view").onclick=()=>changeView("month");$("year-view").onclick=()=>changeView("year");
 $("prev").onclick=()=>month(-1);$("next").onclick=()=>month(1);compact.addEventListener("change",()=>{pages.clear();renderCalendar()});
-$("filter-picker").onchange=()=>{filters.topic=$("filter-picker").value;pages.clear();renderCalendar();renderSearch()};
+$("filter-picker").onchange=()=>{const picker=$("filter-picker");filters.topic=picker.value;picker.closest(".filter-wrap").classList.toggle("active",!!picker.value);picker.title=picker.options[picker.selectedIndex].textContent;pages.clear();renderCalendar();renderSearch()};
 function renderSearch(){const q=$("search-input").value.trim().toLowerCase(),box=$("search-results");box.replaceChildren();box.hidden=!q;if(!q)return;const tokens=q.split(/\s+/);const result=visibleEntries().filter(e=>tokens.every(t=>(e.title+" "+e.source+" "+category(e)).toLowerCase().includes(t))).sort((a,b)=>b.date.localeCompare(a.date));
  for(const e of result.slice(0,40)){const b=node("button","search-result");b.type="button";const c=node("span","search-result-content");c.append(node("span","search-result-title",e.title),node("span","search-result-meta",e.source+" · "+dateText(e.date)+" · "+timeLabel(e)));b.append(sourceLogo(e),c);b.onclick=()=>{const d=fromDate(e.date);view=new Date(d.getFullYear(),d.getMonth(),1);mode="month";pages.clear();renderCalendar();$("search-input").value="";box.hidden=true;openEntry(e.id)};box.append(b)}
  if(!result.length)box.append(node("p","search-empty","No matching entries."));

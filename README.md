@@ -1,4 +1,4 @@
-# Pablo's AI Safety Reading List
+# Pablo's Attempt to Keep Up with AI Safety News
 
 Static calendar. Entries are curated in the SEED array by Pablo/through chat; there is no submission interface. Source preview images are in previews/ with provenance in previews.json.
 
