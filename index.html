@@ -2735,7 +2735,7 @@ let saveQueue=Promise.resolve();
 function saveField(entryId,key,value){
  if(!EDITABLE)return;
  const e=model.entries.find(e=>e.id===entryId);if(!e)return;
- e[key]=value;
+ if(key==="comments"){e.notes=value;e.takeaways=""}else e[key]=value;
  const status=$("save-status");status.textContent="Saving locally…";
  saveQueue=saveQueue.catch(()=>{}).then(async()=>{
   try{
@@ -2887,13 +2887,12 @@ function renderEntry(){
   const status=node("span","published-status",entry.read?"Yes":"No");status.classList.toggle("is-done",!!entry.read);row.append(status);
  }
  box.append(row);
- for(const [key,caption,placeholder] of [["takeaways","Key takeaways","Add your key takeaways…"],["notes","Notes / questions","Add a note or question…"]]){
-  if(EDITABLE){
-   const l=node("label","field-label",caption),area=node("textarea");area.id=key+"-"+entry.id;l.htmlFor=area.id;area.placeholder=placeholder;area.value=entry[key]||"";
-   area.addEventListener("input",()=>saveField(entry.id,key,area.value));box.append(l,area);
-  }else if(entry[key]){
-   box.append(node("h3","field-label",caption),node("p","published-note",entry[key]));
-  }
+ const comments=[entry.takeaways,entry.notes].filter(v=>typeof v==="string"&&v.trim()).join("\n\n");
+ if(EDITABLE){
+  const l=node("label","field-label","Pablo's Comments:"),area=node("textarea");area.id="comments-"+entry.id;l.htmlFor=area.id;area.placeholder="Add a comment…";area.value=comments;area.rows=6;
+  area.addEventListener("input",()=>saveField(entry.id,"comments",area.value));box.append(l,area);
+ }else if(comments){
+  box.append(node("h3","field-label","Pablo's Comments:"),node("p","published-note",comments));
  }
  if(EDITABLE){const err=node("p","save-error");err.id="drawer-error";err.setAttribute("role","status");box.append(err)}
  box.scrollTop=0;

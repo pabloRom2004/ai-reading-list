@@ -36,7 +36,7 @@ class Handler(SimpleHTTPRequestHandler):
             if key == "read":
                 if type(value) is not bool:
                     return self.send_error(400)
-            elif key in {"takeaways", "notes"}:
+            elif key in {"takeaways", "notes", "comments"}:
                 if not isinstance(value, str) or len(value) > 50_000:
                     return self.send_error(400)
             else:
@@ -51,7 +51,11 @@ class Handler(SimpleHTTPRequestHandler):
                 entry = next((e for e in entries if e["id"] == patch["id"]), None)
                 if entry is None:
                     return self.send_error(404)
-                entry[key] = value
+                if key == "comments":
+                    entry["notes"] = value
+                    entry["takeaways"] = ""
+                else:
+                    entry[key] = value
                 # Escape HTML script terminators so user notes never become executable markup.
                 serialized = json.dumps(entries, indent=2, ensure_ascii=False).replace("<", "\\u003c")
                 updated = src[:match.start()] + "const SEED = " + serialized + ";" + src[end+1:]
