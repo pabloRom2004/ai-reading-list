@@ -1704,11 +1704,6 @@
     "image": "previews/anthropic-ai-changing-ai-research-2026-12-21.jpg",
     "source": "https://assets.claude.com/ba3484a342c5c7b649db12deb1a14743866e1007.jpg"
   },
-  "anthropic-opus-sonnet-56-system-card-2026-12-21": {
-    "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
-    "image": "previews/anthropic-opus-sonnet-56-system-card-2026-12-21.jpg",
-    "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
-  },
   "anthropic-alignment-training-2026-12-21": {
     "url": "https://alignment.anthropic.com/training/interventions/",
     "image": "previews/anthropic-alignment-training-2026-12-21.jpg",
@@ -1738,5 +1733,10 @@
     "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
     "image": "previews/anthropic-oss-scanner-2026-12-22.jpg",
     "source": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg"
+  },
+  "google-testing-environment-exfiltration-2026-12-29": {
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "image": "previews/google-testing-environment-exfiltration-2026-12-29.jpg",
+    "source": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg"
   }
 }

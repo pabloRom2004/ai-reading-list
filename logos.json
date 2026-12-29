@@ -122,5 +122,9 @@
   "Yuval Noah Harari": {
     "image": "logos/yuval-noah-harari.png",
     "source": "https://yt3.ggpht.com/rfMhrPkqtxdpBEY6Uxy33TkbwPOPSXsZmkfuhZmaVSlKXtcVRX-4D6txb1cIhBhA6bnpKPAM6Po=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Google": {
+    "image": "logos/google.png",
+    "source": "https://blog.google/static/blogv2/images/apple-touch-icon.png?version=pr20261214-1839"
   }
 }
