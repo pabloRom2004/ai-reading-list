@@ -102,5 +102,9 @@
   "Lex Fridman": {
     "image": "logos/lex-fridman.png",
     "source": "https://lexfridman.com/wordpress/wp-content/uploads/2017/06/cropped-lex-favicon-4-1-32x32.png"
+  },
+  "LessWrong": {
+    "image": "logos/lesswrong.png",
+    "source": "https://res.cloudinary.com/lesswrong-2-0/image/upload/v1497915096/favicon_lncumn.ico"
   }
 }

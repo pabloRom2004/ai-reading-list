@@ -798,5 +798,10 @@
     "url": "https://z.ai/blog/glm-5.4",
     "image": "previews/curated-f1db7ce98881d890.jpg",
     "source": "https://z-ai-bj.oss-cn-beijing.aliyuncs.com/prompts-rich-media-resources/5.4-blog/20261123-173242.jpeg?w=1280&h=720&fit=fill"
+  },
+  "lw-orienting-to-1-year-agi-timelines-2026-11-13": {
+    "url": "https://www.lesswrong.com/posts/biFHYdJnMSCmW9Xou/orienting-to-1-year-agi-timelines",
+    "image": "previews/lw-orienting-to-1-year-agi-timelines-2026-11-13.jpg",
+    "source": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/biFHYdJnMSCmW9Xou/cdnga49eetw4r5l8yhrx"
   }
 }
