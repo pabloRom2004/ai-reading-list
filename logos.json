@@ -126,5 +126,13 @@
   "Google": {
     "image": "logos/google.png",
     "source": "https://blog.google/static/blogv2/images/apple-touch-icon.png?version=pr20261214-1839"
+  },
+  "The Guardian": {
+    "image": "logos/guardian.png",
+    "source": "https://assets.guim.co.uk/static/frontend/icons/homescreen/apple-touch-icon-120.png"
+  },
+  "Z.ai": {
+    "image": "logos/z-ai.png",
+    "source": "https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5-blog/z-icon.png"
   }
 }
