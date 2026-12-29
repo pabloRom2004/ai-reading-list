@@ -2872,7 +2872,7 @@ function renderEntry(){
   if(url){const link=externalLink("drawer-preview-link");link.setAttribute("aria-label","Open "+entry.title+" (new tab)");img.onerror=()=>link.remove();link.append(img);box.append(link)}
   else {img.onerror=()=>img.remove();box.append(img)}
  }
- const tags=node("div","eyebrow");tags.append(icon(entry.type),node("span","",[entry.source,timeLabel(entry)].filter(Boolean).join(" · ")));box.append(tags);
+ const tags=node("div","eyebrow");const duration=timeLabel(entry),timeKind=["Video","Podcast"].includes(entry.type)?"watching time":"reading time";tags.append(icon(entry.type),node("span","",[entry.source,duration==="—"?timeKind+" unavailable":duration+" "+timeKind].filter(Boolean).join(" · ")));box.append(tags);
  if(entry.fullDuration)box.append(node("p","full-duration","With appendices: "+entry.fullDuration));if(entry.metadataNote)box.append(node("p","full-duration",entry.metadataNote));
  const h=node("h2","");h.id="entry-heading";
  if(url)h.append(externalLink("drawer-title-link",entry.title));else h.textContent=entry.title;
