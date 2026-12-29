@@ -32,12 +32,18 @@ h1{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(20px,2.1vw,
 .filter-wrap:hover .filter-icon{background:#e9b78e}
 .filter-wrap:has(#filter-picker:focus-visible) .filter-icon{outline:2px solid var(--accent-dark);outline-offset:2px}
 .filter-wrap.active .filter-icon{background:var(--accent);color:#fff7ec}
-#filter-picker{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
+#filter-picker{padding:0;cursor:pointer}
 @media(max-width:740px){.filter-wrap{width:29px;height:29px}.filter-icon svg{width:15px;height:15px}}
 .filter-button{display:flex;align-items:center;gap:5px;min-height:34px;border:1px solid #d9a37c;border-radius:7px;background:#f2c9a7;color:var(--accent-dark);padding:5px 8px;font-size:12px;font-weight:600}
 .filter-button.active{background:var(--accent);color:#fff}
 .filter-button svg{width:15px;height:15px}
-.filter-menu{position:absolute;top:40px;left:0;z-index:5;width:235px;background:#fff5e8;border:1px solid #d9ad87;border-radius:10px;padding:12px;box-shadow:0 6px 25px #71431b2b}
+ .filter-menu{position:fixed;z-index:20;width:205px;max-width:calc(100vw - 16px);background:#fff5e8;border:1px solid #d9ad87;border-radius:12px;padding:5px;box-shadow:0 7px 22px #71431b2b;animation:filter-in .12s ease-out}
+.filter-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:37px;border:0;border-radius:7px;background:transparent;color:var(--ink);font-weight:550;white-space:nowrap;font-size:13px;text-align:left;padding:8px 11px;cursor:pointer}
+.filter-option:hover,.filter-option:focus-visible{background:#f8dfc8}
+.filter-option[aria-checked="true"]{background:#f1d1b5;color:var(--accent-dark);font-weight:650}
+.filter-option[aria-checked="true"]::after{content:"✓";font-size:14px;font-weight:700}
+@keyframes filter-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.filter-menu{animation:none}}
 .filter-menu[hidden],.search-results[hidden]{display:none}
 .filter-menu label{display:block;font-size:11px;font-weight:650;margin:7px 0 3px}
 .filter-menu select{width:100%;font:inherit;font-size:12px;padding:6px;border:1px solid var(--line);background:#fffaf3;color:var(--ink);border-radius:5px}
@@ -207,7 +213,7 @@ textarea::placeholder{color:#b18d70}
 <header>
 <div class="title-group"><h1><img class="profile-photo" src="pablo-profile.jpg" alt="" width="40" height="40"><span>Pablo's Attempt to Keep Up with AI Safety News</span></h1>
 <div class="view-toggle" data-view="month" role="group" aria-label="Calendar view"><button id="year-view" aria-pressed="false">Year</button><button id="month-view" aria-pressed="true">Month</button></div><div class="filter-tools">
-<div class="filter-wrap"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><label class="sr-only" for="filter-picker">Filter entries</label><select id="filter-picker" aria-label="Filter entries"><option value="">All</option><option value="must">Absolute Must Read</option><option value="models">Model Releases</option><option value="articles">Articles &amp; Papers</option><option value="podcasts">Podcasts</option><option value="videos">Videos</option></select></div>
+<div class="filter-wrap"><button type="button" class="filter-icon" id="filter-picker" aria-label="Filter entries: All" title="Filter entries: All" aria-haspopup="menu" aria-controls="filter-menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button><div id="filter-menu" class="filter-menu" role="menu" aria-label="Filter entries" hidden><button type="button" class="filter-option" data-filter="" role="menuitemradio" aria-checked="true">All</button><button type="button" class="filter-option" data-filter="models" role="menuitemradio" aria-checked="false">Model Releases</button><button type="button" class="filter-option" data-filter="articles" role="menuitemradio" aria-checked="false">Articles &amp; Papers</button><button type="button" class="filter-option" data-filter="videos" role="menuitemradio" aria-checked="false">Videos</button></div></div>
 <div class="search-wrap"><label class="sr-only" for="search-input">Search the reading list</label><input type="search" id="search-input" placeholder="Search…" autocomplete="off"><div id="search-results" class="search-results" hidden></div></div></div></div>
 <nav class="month-nav" aria-label="Calendar navigation">
 <div class="period-heading"><h2 id="month-label"></h2><span id="period-total" class="period-total" aria-label="Total reading and viewing time"></span></div>
@@ -2910,7 +2916,26 @@ function changeView(next){
 }
 $("month-view").onclick=()=>changeView("month");$("year-view").onclick=()=>changeView("year");
 $("prev").onclick=()=>month(-1);$("next").onclick=()=>month(1);compact.addEventListener("change",()=>{pages.clear();renderCalendar()});
-$("filter-picker").onchange=()=>{const picker=$("filter-picker");filters.topic=picker.value;picker.closest(".filter-wrap").classList.toggle("active",!!picker.value);picker.title=picker.options[picker.selectedIndex].textContent;pages.clear();renderCalendar();renderSearch()};
+const filterButton=$("filter-picker"),filterMenu=$("filter-menu"),filterOptions=[...filterMenu.querySelectorAll(".filter-option")];
+function closeFilter(restoreFocus=false){filterMenu.hidden=true;filterButton.setAttribute("aria-expanded","false");if(restoreFocus)filterButton.focus()}
+function openFilter(focus=true){
+ filterMenu.hidden=false;filterButton.setAttribute("aria-expanded","true");$("search-results").hidden=true;
+ const r=filterButton.getBoundingClientRect(),width=filterMenu.offsetWidth,height=filterMenu.offsetHeight;
+ filterMenu.style.left=Math.max(8,Math.min(r.left,innerWidth-width-8))+"px";
+ filterMenu.style.top=(r.bottom+7+height<=innerHeight-8?r.bottom+7:Math.max(8,r.top-height-7))+"px";
+ if(focus)(filterOptions.find(x=>x.getAttribute("aria-checked")==="true")||filterOptions[0]).focus()
+}
+function chooseFilter(option){filters.topic=option.dataset.filter;for(const item of filterOptions)item.setAttribute("aria-checked",String(item===option));
+ filterButton.closest(".filter-wrap").classList.toggle("active",!!filters.topic);filterButton.title="Filter entries: "+option.textContent;filterButton.setAttribute("aria-label",filterButton.title);
+ closeFilter(true);pages.clear();renderCalendar();renderSearch();$("search-results").hidden=true}
+filterButton.onclick=()=>filterMenu.hidden?openFilter():closeFilter(true);
+filterButton.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();openFilter();if(e.key==="ArrowUp")filterOptions.at(-1).focus()}};
+for(const option of filterOptions)option.onclick=()=>chooseFilter(option);
+filterMenu.onkeydown=e=>{const i=filterOptions.indexOf(document.activeElement);if(e.key==="Escape"){e.preventDefault();closeFilter(true)}else if(["ArrowDown","ArrowUp","Home","End"].includes(e.key)){e.preventDefault();const next=e.key==="Home"?0:e.key==="End"?filterOptions.length-1:(i+(e.key==="ArrowDown"?1:-1)+filterOptions.length)%filterOptions.length;filterOptions[next].focus()}};
+document.addEventListener("click",e=>{if(!filterMenu.hidden&&!e.target.closest(".filter-wrap"))closeFilter()});
+document.addEventListener("focusin",e=>{if(!filterMenu.hidden&&!e.target.closest(".filter-wrap"))closeFilter()});
+window.addEventListener("resize",()=>{if(!filterMenu.hidden)openFilter(false)});
+
 function renderSearch(){const q=$("search-input").value.trim().toLowerCase(),box=$("search-results");box.replaceChildren();box.hidden=!q;if(!q)return;const tokens=q.split(/\s+/);const result=visibleEntries().filter(e=>tokens.every(t=>(e.title+" "+e.source+" "+category(e)).toLowerCase().includes(t))).sort((a,b)=>b.date.localeCompare(a.date));
  for(const e of result.slice(0,40)){const b=node("button","search-result");b.type="button";const c=node("span","search-result-content");c.append(node("span","search-result-title",e.title),node("span","search-result-meta",e.source+" · "+dateText(e.date)+" · "+timeLabel(e)));b.append(sourceLogo(e),c);b.onclick=()=>{const d=fromDate(e.date);view=new Date(d.getFullYear(),d.getMonth(),1);mode="month";pages.clear();renderCalendar();$("search-input").value="";box.hidden=true;openEntry(e.id)};box.append(b)}
  if(!result.length)box.append(node("p","search-empty","No matching entries."));
