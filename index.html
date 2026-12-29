@@ -115,6 +115,12 @@ main:has(.calendar.yearly){grid-template-rows:auto minmax(0,1fr)}
 .calendar{min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:5px}
 .day{display:flex;flex-direction:column;min-width:0;min-height:0;padding:6px 7px 7px;border:1px solid #e0bda0;border-radius:8px;background:var(--cell);overflow:hidden}
 .day.other-month{opacity:.43;background:#f1d9c3}
+.day.other-month:has(.week-total){opacity:1;background:#f3deca}
+.day.other-month:has(.week-total) .day-top,.day.other-month:has(.week-total) .day-items{opacity:.43}
+.week-total{flex:none;margin-top:auto;padding-top:5px;color:var(--muted);font-size:10px;font-weight:550;line-height:1.22;overflow-wrap:normal}
+.week-total strong{font-weight:650;color:var(--accent-dark)}
+@media(max-width:740px){.week-total{font-size:7px;line-height:1.09;padding-top:3px}}
+@media(max-height:630px){.week-total{font-size:8px;line-height:1.12;padding-top:3px}}
 .day.today{border:1.5px solid var(--accent)}
 .day-top{display:flex;align-items:center;justify-content:space-between;gap:4px;height:22px;min-height:22px;margin-bottom:3px}
 .date-num{font-weight:600;font-size:12px;line-height:20px;min-width:22px;text-align:left}
@@ -2790,7 +2796,7 @@ function makeCard(entry){
 }
 let year=view.getFullYear();
 function renderYear(grid){
- $("month-label").textContent=String(year);$("period-total").textContent="Time needed to read/watch everything: "+(totalTime(visibleEntries().filter(e=>e.date.startsWith(year+"-")))||"0m");
+ $("month-label").textContent=String(year);$("period-total").textContent="Time needed to keep up this year: "+(totalTime(visibleEntries().filter(e=>e.date.startsWith(year+"-")))||"0m");
  grid.style.gridTemplateRows="";grid.style.gridTemplateColumns="";
  for(let m=0;m<12;m++){
   const first=new Date(year,m,1),card=node("button","mini-month");card.type="button";
@@ -2816,7 +2822,7 @@ function renderCalendar(){
  $("prev").setAttribute("aria-label","Previous "+mode);$("next").setAttribute("aria-label","Next "+mode);$("month-view").setAttribute("aria-pressed",String(mode==="month"));$("year-view").setAttribute("aria-pressed",String(mode==="year"));document.querySelector(".view-toggle").dataset.view=mode;if(mode==="year"){renderYear(grid);return;}
  const first=new Date(view.getFullYear(),view.getMonth(),1), start=mode==="week"?new Date(weekStart):monday(first);
  const periodEnd=new Date(start);periodEnd.setDate(periodEnd.getDate()+6);
- $("period-total").textContent="Time needed to read/watch everything: "+(totalTime(visibleEntries().filter(e=>mode==="week"?e.date>=ymd(start)&&e.date<=ymd(periodEnd):e.date.startsWith(ymd(view).slice(0,7))))||"0m");
+ $("period-total").textContent="Time needed to keep up this "+(mode==="week"?"week":"month")+": "+(totalTime(visibleEntries().filter(e=>mode==="week"?e.date>=ymd(start)&&e.date<=ymd(periodEnd):e.date.startsWith(ymd(view).slice(0,7))))||"0m");
  const limit=mode==="week"?4:compact.matches?2:4;
  const weeks=mode==="week"?1:Math.ceil(((first.getDay()+6)%7+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7);
  const stacked=mode==="week"&&compact.matches;
@@ -2834,11 +2840,15 @@ function renderCalendar(){
   if(mode==="month"&&d.getMonth()!==view.getMonth())day.classList.add("other-month");
   if(iso===today())day.classList.add("today");
   const top=node("div","day-top");const num=node("span","date-num",String(d.getDate()));num.dataset.weekday=d.toLocaleDateString("en-GB",{weekday:"short"});top.append(num);
-  const maxPage=Math.max(1,Math.ceil(all.length/limit)),page=Math.min(pages.get(iso)||0,maxPage-1);
-  if(maxPage>1){const b=node("button","more-btn",page===0?"+"+(all.length-limit):"‹ "+(page+1)+"/"+maxPage);b.title="More entries on "+dateText(iso);b.setAttribute("aria-label",b.title);b.onclick=()=>{pages.set(iso,(page+1)%maxPage);renderCalendar();grid.querySelector('[data-date="'+iso+'"] .more-btn')?.focus()};top.append(b)}
-  const rows=all.slice(page*limit,(page+1)*limit);const items=node("div","day-items"+(rows.length>1?" multi":"")+(rows.length>2?" many":""));
+  const sunday=mode==="month"&&d.getDay()===0;
+  const cellLimit=sunday?(compact.matches?1:Math.max(1,limit-(weeks>=6||innerHeight<=700?1:0))):limit;
+  const maxPage=Math.max(1,Math.ceil(all.length/cellLimit)),page=Math.min(pages.get(iso)||0,maxPage-1);
+  if(maxPage>1){const b=node("button","more-btn",page===0?"+"+(all.length-cellLimit):"‹ "+(page+1)+"/"+maxPage);b.title="More entries on "+dateText(iso);b.setAttribute("aria-label",b.title);b.onclick=()=>{pages.set(iso,(page+1)%maxPage);renderCalendar();grid.querySelector('[data-date="'+iso+'"] .more-btn')?.focus()};top.append(b)}
+  const rows=all.slice(page*cellLimit,(page+1)*cellLimit);const items=node("div","day-items"+(rows.length>1?" multi":"")+(rows.length>2?" many":""));
   for(const e of rows)items.append(makeCard(e));
-  day.append(top,items);grid.append(day)
+  day.append(top,items);
+  if(sunday){const weekStartDate=monday(d),weekEntries=visibleEntries().filter(e=>e.date>=ymd(weekStartDate)&&e.date<=iso);const footer=node("div","week-total","Time needed to keep up this week: ");footer.append(node("strong","",totalTime(weekEntries)||"0m"));day.append(footer)}
+  grid.append(day)
  }
 }
 function openEntry(id){
