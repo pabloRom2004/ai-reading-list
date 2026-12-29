@@ -1663,5 +1663,15 @@
     "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
     "image": "previews/openai-sonnet-for-another-machine-2026-12-23.jpg",
     "source": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png?w=1600&h=900&fit=fill"
+  },
+  "lw-what-the-hell-other-labs-2026-12-29": {
+    "url": "https://www.lesswrong.com/posts/MZYzpfq4cdfgRu3kv/what-the-hell-is-going-on-at-the-other-labs",
+    "image": "previews/lw-what-the-hell-other-labs-2026-12-29.jpg",
+    "source": "https://res.cloudinary.com/lesswrong-2-0/image/upload/v1654295382/new_mississippi_river_fjdmww.jpg"
+  },
+  "openai-staying-in-the-loop-2026-12-18": {
+    "url": "https://openai.com/index/human-oversight-of-ai-research/",
+    "image": "previews/openai-staying-in-the-loop-2026-12-18.jpg",
+    "source": "https://images.ctfassets.net/kftzwdyauwt9/d6my0HGaLHZcSrLzN5sml/55b3a7267a1f00e9ed20f8e756e2474b/measuring-human-oversight-of-agent-mediated-ai-research-social.png?w=1600&h=900&fit=fill"
   }
 }
