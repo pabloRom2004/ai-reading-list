@@ -106,5 +106,9 @@
   "LessWrong": {
     "image": "logos/lesswrong.png",
     "source": "https://res.cloudinary.com/lesswrong-2-0/image/upload/v1497915096/favicon_lncumn.ico"
+  },
+  "X": {
+    "image": "logos/x.png",
+    "source": "https://abs.twimg.com/favicons/twitter.3.ico"
   }
 }
