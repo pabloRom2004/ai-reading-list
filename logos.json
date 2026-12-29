@@ -114,5 +114,13 @@
   "AI Explained": {
     "image": "logos/ai-explained.png",
     "source": "https://yt3.googleusercontent.com/GFuvgO3IZvs5XkYOxyLoWQto2lyY6-7Ob-7sfZRyoann4eBgvBMxuGgSVU1cvBgRCgAn41St7g=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Soft White Underbelly": {
+    "image": "logos/soft-white-underbelly.png",
+    "source": "https://yt3.ggpht.com/TO5UZTUiZVayhZ7igfWibxmPF8fw2MlGTtVqfqpY6FwVmiXV8qWTiuNcRMN230Vd7NRsbCcC=s176-c-k-c0x00ffffff-no-rj"
+  },
+  "Yuval Noah Harari": {
+    "image": "logos/yuval-noah-harari.png",
+    "source": "https://yt3.ggpht.com/rfMhrPkqtxdpBEY6Uxy33TkbwPOPSXsZmkfuhZmaVSlKXtcVRX-4D6txb1cIhBhA6bnpKPAM6Po=s176-c-k-c0x00ffffff-no-rj"
   }
 }
