@@ -1673,5 +1673,70 @@
     "url": "https://openai.com/index/human-oversight-of-ai-research/",
     "image": "previews/openai-staying-in-the-loop-2026-12-18.jpg",
     "source": "https://images.ctfassets.net/kftzwdyauwt9/d6my0HGaLHZcSrLzN5sml/55b3a7267a1f00e9ed20f8e756e2474b/measuring-human-oversight-of-agent-mediated-ai-research-social.png?w=1600&h=900&fit=fill"
+  },
+  "anthropic-alignment-risk-update-2026-12-10": {
+    "url": "https://www.anthropic.com/dec-2026-alignment-risk-update",
+    "image": "previews/anthropic-alignment-risk-update-2026-12-10.jpg",
+    "source": "https://assets.claude.com/b0793686bb10675172ff26efda8398df080efc98.pdf"
+  },
+  "anthropic-aird-risk-update-2026-12-10": {
+    "url": "https://www.anthropic.com/dec-2026-aird-risk-update",
+    "image": "previews/anthropic-aird-risk-update-2026-12-10.jpg",
+    "source": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+  },
+  "anthropic-active-concealment-2026-12-15": {
+    "url": "https://alignment.anthropic.com/reports/active-concealment-of-information/",
+    "image": "previews/anthropic-active-concealment-2026-12-15.jpg",
+    "source": "https://alignment.anthropic.com/reports/active-concealment-of-information/card.png"
+  },
+  "anthropic-working-around-safety-measures-2026-12-22": {
+    "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+    "image": "previews/anthropic-working-around-safety-measures-2026-12-22.jpg",
+    "source": "https://alignment.anthropic.com/reports/working-around-safety-measures/card.png"
+  },
+  "anthropic-cot-control-2026-12-22": {
+    "url": "https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/",
+    "image": "previews/anthropic-cot-control-2026-12-22.jpg",
+    "source": "https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/card.png"
+  },
+  "anthropic-ai-changing-ai-research-2026-12-21": {
+    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+    "image": "previews/anthropic-ai-changing-ai-research-2026-12-21.jpg",
+    "source": "https://assets.claude.com/ba3484a342c5c7b649db12deb1a14743866e1007.jpg"
+  },
+  "anthropic-opus-sonnet-56-system-card-2026-12-21": {
+    "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+    "image": "previews/anthropic-opus-sonnet-56-system-card-2026-12-21.jpg",
+    "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+  },
+  "anthropic-alignment-training-2026-12-21": {
+    "url": "https://alignment.anthropic.com/training/interventions/",
+    "image": "previews/anthropic-alignment-training-2026-12-21.jpg",
+    "source": "https://alignment.anthropic.com/training/interventions/card.png"
+  },
+  "anthropic-alignment-evaluations-2026-12-21": {
+    "url": "https://alignment.anthropic.com/training/evaluations/",
+    "image": "previews/anthropic-alignment-evaluations-2026-12-21.jpg",
+    "source": "https://alignment.anthropic.com/training/evaluations/card.png"
+  },
+  "anthropic-inoculation-prompting-2026-12-21": {
+    "url": "https://alignment.anthropic.com/training/removing-inoculation-prompting/",
+    "image": "previews/anthropic-inoculation-prompting-2026-12-21.jpg",
+    "source": "https://alignment.anthropic.com/training/removing-inoculation-prompting/card.png"
+  },
+  "anthropic-claude-constitution-2026-12-21": {
+    "url": "https://assets.claude.com/1babb3dbc132ac08c8de98faee626c819267b69c.pdf",
+    "image": "previews/anthropic-claude-constitution-2026-12-21.jpg",
+    "source": "https://assets.claude.com/c9313fd399f3ef3f96d9d8322afd9a574ffa3da5.jpg"
+  },
+  "anthropic-piloting-speed-limit-2026-12-21": {
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "image": "previews/anthropic-piloting-speed-limit-2026-12-21.jpg",
+    "source": "https://assets.claude.com/8071af690b0b53f9a4e61c0aedd036d206934608.jpg"
+  },
+  "anthropic-oss-scanner-2026-12-22": {
+    "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+    "image": "previews/anthropic-oss-scanner-2026-12-22.jpg",
+    "source": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg"
   }
 }
