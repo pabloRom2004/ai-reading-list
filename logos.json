@@ -138,5 +138,9 @@
   "The New York Times": {
     "image": "logos/nyt.svg",
     "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_T_icon.svg"
+  },
+  "NSA": {
+    "image": "logos/nsa.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Security_Agency.svg"
   }
 }
